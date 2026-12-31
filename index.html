@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>작은 로봇 공장</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;background:linear-gradient(#fff7e6,#ffe3ec);color:#263238}
+header{position:sticky;top:0;background:#fffdf7ee;backdrop-filter:blur(6px);padding:10px 14px;display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:3px solid #ffb74d;z-index:5}
+h1{font-size:22px;margin:0}button{font:inherit;border:0;border-radius:14px;padding:10px 14px;background:#ff9800;color:#fff;font-weight:800;cursor:pointer;box-shadow:0 3px 0 #e65100}button:active{transform:translateY(2px);box-shadow:none}button:disabled{opacity:.45}
+.ghost{background:#fff;color:#37474f;box-shadow:inset 0 0 0 2px #cfd8dc}
+main{max-width:980px;margin:auto;padding:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat{background:#fff;border-radius:16px;padding:10px;text-align:center;box-shadow:0 2px 8px #0001}.stat b{font-size:20px;display:block}
+.card{background:#fff;border-radius:20px;padding:14px;margin:12px 0;box-shadow:0 4px 14px #0001}
+.order{display:flex;justify-content:space-between;gap:10px;align-items:center}.bar{height:12px;background:#eceff1;border-radius:99px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#66bb6a,#ffee58);transition:width .3s}
+.stations{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.station{border:3px dashed #ffcc80;border-radius:18px;padding:10px;background:#fff8e1}.station h3{margin:2px 0 8px}
+.slot{min-height:74px;background:#fff;border-radius:14px;margin:6px 0;padding:8px;display:flex;align-items:center;gap:8px;cursor:pointer;border:2px solid #ffe0b2}.slot.sel{outline:3px solid #42a5f5}.empty{color:#90a4ae}
+.robot{font-size:38px;line-height:1;filter:drop-shadow(0 3px 2px #0003)}.match{color:#2e7d32;font-weight:900}.bad{color:#c62828;font-weight:800}
+.shop,.bag{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.item{border:2px solid #e0e0e0;border-radius:16px;padding:10px;text-align:center;background:#fff}.item.sel{outline:3px solid #42a5f5;background:#e3f2fd}
+.big{width:100%;font-size:18px;padding:14px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:#263238;color:#fff;padding:12px 18px;border-radius:99px;transition:.3s;z-index:9;font-weight:800}#toast.show{transform:translateX(-50%)}
+dialog{border:0;border-radius:22px;max-width:min(92vw,560px);padding:22px;line-height:1.65}dialog::backdrop{background:#0008}
+.pop{animation:pop .35s}@keyframes pop{50%{transform:scale(1.12) rotate(-3deg)}}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}h1{font-size:19px}}
+</style></head><body>
+<header><h1>🤖 작은 로봇 공장</h1><div><button class="ghost" id="soundBtn">🔊 소리 켜짐</button> <button class="ghost" id="helpBtn">❓ 도움말</button></div></header>
+<main>
+<p>지우와 함께 로봇을 알맞은 일터에 놓아 장난감 주문을 완성하세요!</p>
+<section class="stats">
+<div class="stat">🔩 부품<b id="parts">0</b></div><div class="stat">🧸 만든 장난감<b id="toys">0</b></div>
+<div class="stat">⭐ 점수<b id="score">0</b></div><div class="stat">❤️ 기회<b id="hearts">3</b></div>
+</section>
+
+<section class="card"><div class="order"><div><b id="orderTitle"></b><div id="orderText"></div></div><b id="timer"></b></div>
+<div class="bar"><i id="orderBar"></i></div><p id="rate"></p>
+<button class="big" id="collectBtn">🔩 부품 상자 열기 (+5 부품)</button></section>
+
+<section class="card"><h2>🏭 일터 — 로봇을 골라 빈자리를 누르세요</h2><div class="stations" id="stations"></div>
+<p>💡 로봇의 특기와 일터가 맞으면 생산량 <b>2배</b>! 네 일터가 모두 차면 순서 보너스 <b>+50%</b>. 놓인 로봇을 누르면 보관함으로 돌아갑니다.</p></section>
+
+<section class="card"><h2>🎒 내 로봇 보관함</h2><div class="bag" id="bag"></div></section>
+
+<section class="card"><h2>🛒 새 로봇 고르기</h2><div class="shop" id="shop"></div>
+<p><button class="ghost" id="refreshBtn">🔄 다른 로봇 보기 (부품 3)</button> <button class="ghost" id="resetBtn">처음부터</button></p></section>
+</main>
+<div id="toast"></div>
+
+<dialog id="help"><h2>❓ 노는 법</h2>
+<p><b>목표:</b> 시간 안에 주문만큼 장난감을 만드세요. 주문을 완성하면 부품과 점수를 받고 다음 주문이 어려워집니다. 세 번 놓치면 공장이 문을 닫습니다.</p>
+<ol><li>부품 상자를 눌러 부품을 모으세요.</li><li>부품으로 로봇을 사세요.</li><li>보관함에서 로봇을 고르고 일터 빈자리를 누르세요.</li><li>특기와 일터가 맞는 로봇이 2배로 일합니다.</li><li>조립→도색→검사→포장 네 일터가 모두 차면 +50% 보너스!</li></ol>
+<p>주문을 완성할수록 새 로봇과 일터 자리가 열립니다.</p>
+<button class="big" onclick="help.close()">알겠어요, 시작!</button></dialog>
+
+<dialog id="end"><h2 id="endTitle"></h2><p id="endText"></p><button class="big" id="againBtn">다시 하기</button></dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const ST=[{id:'build',n:'🔧 조립대'},{id:'paint',n:'🎨 도색실'},{id:'check',n:'🔍 검사대'},{id:'pack',n:'📦 포장실'}];
+const TYPES=[
+ {n:'조립이',e:'🤖',job:'build',pow:1,cost:10},{n:'색칠이',e:'🦾',job:'paint',pow:1,cost:10},
+ {n:'꼼꼼이',e:'👀',job:'check',pow:1,cost:10},{n:'포장이',e:'🎁',job:'pack',pow:1,cost:10},
+ {n:'뚝딱이',e:'⚙️',job:'build',pow:2,cost:24,lv:2},{n:'무지개',e:'🌈',job:'paint',pow:2,cost:24,lv:2},
+ {n:'반짝이',e:'✨',job:'check',pow:2,cost:24,lv:3},{n:'번개',e:'⚡',job:'pack',pow:3,cost:40,lv:3},
+ {n:'대장로봇',e:'👑',job:'build',pow:4,cost:65,lv:4},{n:'예술가',e:'🖌️',job:'paint',pow:4,cost:65,lv:4}];
+let S,selected=null,sound=true,audio=null,bgTimer=null;
+function fresh(){return{parts:30,toys:0,score:0,hearts:3,level:1,order:0,goal:12,time:75,bag:[{...TYPES[0],uid:1}],slots:{build:[null],paint:[null],check:[null],pack:[null]},shop:[],uid:2}}
+function save(){localStorage.setItem('robot-factory',JSON.stringify(S))}
+function load(){try{S=JSON.parse(localStorage.getItem('robot-factory'))||fresh()}catch{S=fresh()} if(!S.shop?.length)rollShop(true)}
+function rollShop(free){const pool=TYPES.filter(t=>(t.lv||1)<=S.level);S.shop=Array.from({length:3},()=>pool[Math.floor(Math.random()*pool.length)]);if(!free)S.parts-=3}
+function placed(){return Object.values(S.slots).flat().filter(Boolean)}
+function rate(){let r=0;for(const st of ST)for(const bot of S.slots[st.id])if(bot)r+=bot.pow*(bot.job===st.id?2:.5);
+ const full=ST.every(st=>S.slots[st.id].some(Boolean));return full?r*1.5:r}
+function toast(m){$('toast').textContent=m;$('toast').className='show';setTimeout(()=>$('toast').className='',2200)}
+function beep(f=660,d=.12,type='sine'){if(!sound)return;audio??=new(window.AudioContext||window.webkitAudioContext)();
+ const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.12,audio.currentTime);
+ g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+d)}
+function speak(m){if(sound&&'speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(m);u.lang='ko-KR';u.rate=1.05;speechSynthesis.speak(u)}}
+function bg(){clearInterval(bgTimer);if(!sound)return;let notes=[523,587,659,784],i=0;bgTimer=setInterval(()=>beep(notes[i++%4],.25,'triangle'),900)}
+function render(){
+ $('parts').textContent=Math.floor(S.parts);$('toys').textContent=Math.floor(S.toys);$('score').textContent=S.score;$('hearts').textContent='❤️'.repeat(S.hearts)||'0';
+ $('orderTitle').textContent=`📋 주문 ${S.level} — 장난감 ${S.goal}개`;
+ $('orderText').textContent=`이번 주문에서 만든 장난감 ${Math.floor(S.order)} / ${S.goal}개`;
+ $('timer').textContent=`⏰ ${S.time}초`;$('orderBar').style.width=Math.min(100,S.order/S.goal*100)+'%';
+ $('rate').innerHTML=`지금 생산 속도: <b>초당 장난감 ${rate().toFixed(1)}개</b>`;
+ $('stations').innerHTML=ST.map(st=>`<div class="station"><h3>${st.n}</h3>${S.slots[st.id].map((b,i)=>
+  b?`<div class="slot" data-st="${st.id}" data-i="${i}"><span class="robot">${b.e}</span><span><b>${b.n}</b><br><span class="${b.job===st.id?'match':'bad'}">${b.job===st.id?'특기 딱 맞아요! ×2':'특기가 달라요 ×0.5'}</span><br>힘 ${b.pow}</span></div>`
+   :`<div class="slot empty" data-st="${st.id}" data-i="${i}">＋ 빈자리<br><small>로봇을 골라 눌러요</small></div>`).join('')}</div>`).join('');
+ $('bag').innerHTML=S.bag.length?S.bag.map(b=>`<div class="item ${selected===b.uid?'sel':''}" data-bag="${b.uid}"><div class="robot">${b.e}</div><b>${b.n}</b><br>특기: ${ST.find(s=>s.id===b.job).n}<br>힘 ${b.pow}</div>`).join(''):'<p>보관함이 비었어요. 아래에서 로봇을 사세요.</p>';
+ $('shop').innerHTML=S.shop.map((t,i)=>`<div class="item"><div class="robot">${t.e}</div><b>${t.n}</b><br>특기: ${ST.find(s=>s.id===t.job).n}<br>힘 ${t.pow}<br><button data-buy="${i}" ${S.parts<t.cost?'disabled':''}>🔩 ${t.cost} 부품으로 사기</button></div>`).join('');
+ document.querySelectorAll('[data-bag]').forEach(el=>el.onclick=()=>{selected=selected==el.dataset.bag?null:+el.dataset.bag;beep(880);render()});
+ document.querySelectorAll('.slot').forEach(el=>el.onclick=()=>slotClick(el.dataset.st,+el.dataset.i,el));
+ document.querySelectorAll('[data-buy]').forEach(el=>el.onclick=()=>buy(+el.dataset.buy));
+ save();
+}
+function slotClick(st,i,el){const cur=S.slots[st][i];
+ if(cur){S.bag.push(cur);S.slots[st][i]=null;toast(`${cur.n} 보관함으로 돌아왔어요`);beep(440)}
+ else{const idx=S.bag.findIndex(b=>b.uid===selected);if(idx<0){toast('먼저 보관함에서 로봇을 고르세요');return}
+  const bot=S.bag.splice(idx,1)[0];S.slots[st][i]=bot;selected=null;el.classList.add('pop');
+  toast(bot.job===st?`🎉 ${bot.n}, 특기 딱 맞아요! 생산 2배`:`${bot.n} 배치 완료`);beep(bot.job===st?1046:660,.2)}
+ render()}
+function buy(i){const t=S.shop[i];if(S.parts<t.cost)return;S.parts-=t.cost;S.bag.push({...t,uid:S.uid++});
+ toast(`🎉 ${t.n}을(를) 모았어요! 보관함에서 골라 배치하세요`);beep(784,.2);speak(`${t.n}을 모았어요`);rollShop(true);render()}
+function nextOrder(win){if(win){const reward=18+S.level*7;S.parts+=reward;S.score+=100+S.time*2;
+  toast(`🎉 주문 완성! 부품 +${reward}`);beep(1046,.35);speak('주문 완성! 잘했어요');
+  S.level++;if(S.level===3){ST.forEach(st=>S.slots[st.id].push(null));toast('🔓 모든 일터에 자리가 하나씩 늘었어요!')}
+  if(S.level===2||S.level===4)toast('🔓 새 로봇이 열렸어요!');rollShop(true)}
+ else{S.hearts--;toast('😢 주문을 놓쳤어요');beep(220,.4,'sawtooth');speak('주문을 놓쳤어요');
+  if(S.hearts<=0){$('endTitle').textContent='🏭 공장이 문을 닫았어요';$('endText').textContent=`점수 ${S.score}점 · 장난감 ${Math.floor(S.toys)}개를 만들었어요. 로봇 특기를 일터에 맞추면 훨씬 빨라져요!`;$('end').showModal();return}}
+ S.order=0;S.goal=12+S.level*10;S.time=Math.max(45,80-S.level*4);render()}
+setInterval(()=>{if($('end').open)return;const r=rate();S.toys+=r;S.order+=r;S.time--;
+ if(S.order>=S.goal)nextOrder(true);else if(S.time<=0)nextOrder(false);else render()},1000);
+$('collectBtn').onclick=e=>{S.parts+=5;e.target.classList.remove('pop');void e.target.offsetWidth;e.target.classList.add('pop');beep(990,.08);render()};
+$('refreshBtn').onclick=()=>{if(S.parts<3){toast('부품이 부족해요');return}rollShop(false);beep(660);render()};
+$('resetBtn').onclick=()=>{if(confirm('처음부터 다시 할까요?')){S=fresh();rollShop(true);selected=null;render();toast('새 공장을 시작해요')}};
+$('againBtn').onclick=()=>{$('end').close();S=fresh();rollShop(true);render()};
+$('helpBtn').onclick=()=>$('help').showModal();
+$('soundBtn').onclick=()=>{sound=!sound;$('soundBtn').textContent=sound?'🔊 소리 켜짐':'🔇 소리 꺼짐';if(!sound){speechSynthesis?.cancel();clearInterval(bgTimer)}else{beep(880);bg()}};
+load();render();bg();
+if(!localStorage.getItem('robot-factory-seen')){$('help').showModal();localStorage.setItem('robot-factory-seen','1')}
+</script></body></html>
