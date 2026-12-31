@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- robot-factory-v7-20261231 : 손님 성격·공장 날씨·연속 성공 등급·선물 상자·희귀 로봇·시간 멈춤·업적 (저장 키 robot-factory 유지) -->
+<!-- robot-factory-v8-20261231 : 로봇 종류별 조립 이미지(색·모자·도구·표정·희귀/전설 오라) (저장 키 robot-factory 유지) -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#141a2e">
 <title>작은 로봇 공장 🤖🏭</title>
@@ -125,7 +125,7 @@ main{max-width:1060px;margin:auto;padding:12px 12px 44px;position:relative;z-ind
 .heroBot .ear{position:absolute;top:26px;width:13px;height:26px;border-radius:6px;background:linear-gradient(180deg,#e04a3a,#9c2418)}
 .heroBot .ear.l{left:-14px}.heroBot .ear.r{right:-14px}
 .heroBot .body{width:92px;height:78px;margin:-4px auto 0;border-radius:22px 22px 26px 26px;position:relative;
-  background:linear-gradient(165deg,#e8563f,#b3271e 58%,#7c1a12);border:3px solid #5d130c;
+  background:linear-gradient(165deg,var(--bot-main),var(--bot-mid) 58%,var(--bot-dark));border:3px solid var(--bot-edge);z-index:3;
   box-shadow:inset 0 10px 16px rgba(255,255,255,.28),inset 0 -16px 20px rgba(0,0,0,.35)}
 .heroBot .emblem{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:42px;height:42px;border-radius:50%;
   background:radial-gradient(circle at 38% 32%,#fff3c4,#e8b84b 58%,#9c6d14);display:flex;align-items:center;justify-content:center;
@@ -349,7 +349,9 @@ footer{display:none}
 .introCard .note{color:#8d97b5;font-size:13px;font-weight:700;margin:12px 0 0}
 
 /* ===== v5 로봇 조립 애니메이션 ===== */
-#assembly{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;padding:16px;
+#assembly{--bot-main:#e8563f;--bot-mid:#b3271e;--bot-dark:#7c1a12;--bot-edge:#5d130c;--bot-light:#fdfdfd;
+ --bot-metal:#93a7ba;--bot-accent:#ffb300;--bot-eye:#7fe3ff;--bot-glow:rgba(255,190,60,.9);
+ position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;padding:16px;
  background:radial-gradient(800px 460px at 50% 0%,rgba(255,190,90,.32),transparent 62%),rgba(7,10,20,.86);backdrop-filter:blur(6px)}
 #assembly.show{display:flex}
 .asmCard{width:min(520px,100%);border:1px solid var(--gold);border-radius:26px;padding:20px 22px 18px;text-align:center;
@@ -369,25 +371,25 @@ footer{display:none}
  box-shadow:inset 0 10px 16px rgba(255,255,255,.28),0 14px 22px rgba(0,0,0,.45)}
 #assembly.s2 .p-head,#assembly.s3 .p-head,#assembly.s4 .p-head,#assembly.s5 .p-head{opacity:1;transform:translate(-50%,0) rotate(0)}
 .p-head{left:50%;bottom:128px;width:118px;height:88px;transform:translate(70px,-120px) rotate(18deg);border-radius:28px;
- background:linear-gradient(160deg,#fdfdfd,#c9d6e2 55%,#93a7ba);border:3px solid #5d7186;box-shadow:0 14px 22px rgba(0,0,0,.4)}
+ background:linear-gradient(160deg,var(--bot-light),#e8eef4 55%,var(--bot-metal));border:3px solid var(--bot-edge);z-index:4;box-shadow:0 14px 22px rgba(0,0,0,.4)}
 .p-head .face{position:absolute;inset:14px 13px;border-radius:18px;background:linear-gradient(180deg,#1c2b3d,#0e1826)}
 .p-head .eye{position:absolute;top:20px;width:16px;height:20px;border-radius:50%;background:#33465a;transition:all .3s}
 .p-head .eye.l{left:22px}.p-head .eye.r{right:22px}
 .p-head .mouth{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:30px;height:10px;border-bottom:4px solid #33465a;border-radius:50%}
-#assembly.s5 .p-head .eye{background:radial-gradient(circle at 40% 32%,#fff,#7fe3ff 55%,#1593c9);box-shadow:0 0 14px 4px rgba(90,200,255,.9)}
-#assembly.s5 .p-head .mouth{border-color:#7fe3ff}
+#assembly.s5 .p-head .eye{background:radial-gradient(circle at 40% 32%,#fff,var(--bot-eye) 55%,var(--bot-mid));box-shadow:0 0 14px 4px var(--bot-glow)}
+#assembly.s5 .p-head .mouth{border-color:var(--bot-eye)}
 #assembly.s3 .p-armL,#assembly.s4 .p-armL,#assembly.s5 .p-armL{opacity:1;transform:rotate(14deg)}
 #assembly.s3 .p-armR,#assembly.s4 .p-armR,#assembly.s5 .p-armR{opacity:1;transform:rotate(-14deg)}
-.p-armL,.p-armR{bottom:74px;width:24px;height:78px;border-radius:12px;background:linear-gradient(180deg,#d7e2ec,#93a7ba);border:2px solid #5d7186;transform-origin:top center}
+.p-armL,.p-armR{bottom:74px;width:24px;height:78px;border-radius:12px;background:linear-gradient(180deg,var(--bot-light),var(--bot-metal));border:2px solid var(--bot-edge);transform-origin:top center;z-index:2}
 .p-armL{left:6px;transform:translate(-110px,-70px) rotate(-70deg)}
 .p-armR{right:6px;transform:translate(110px,-70px) rotate(70deg)}
 #assembly.s4 .p-legL,#assembly.s5 .p-legL,#assembly.s4 .p-legR,#assembly.s5 .p-legR{opacity:1;transform:translateY(0)}
-.p-legL,.p-legR{bottom:0;width:30px;height:46px;border-radius:0 0 10px 10px;background:linear-gradient(180deg,#5d7186,#33465a);transform:translateY(70px)}
+.p-legL,.p-legR{bottom:0;width:30px;height:46px;border-radius:0 0 10px 10px;background:linear-gradient(180deg,var(--bot-metal),var(--bot-dark));border:2px solid var(--bot-edge);transform:translateY(70px);z-index:1}
 .p-legL{left:42px}.p-legR{right:42px}
 #assembly.s5 .p-ant{opacity:1;transform:translateX(-50%) scale(1)}
 .p-ant{left:50%;bottom:214px;width:6px;height:30px;background:#8a97a8;transform:translateX(-50%) translateY(-60px) scale(.4)}
 .p-ant::before{content:"";position:absolute;left:50%;top:-16px;transform:translateX(-50%);width:18px;height:18px;border-radius:50%;
- background:radial-gradient(circle at 35% 30%,#fff6c9,#ffb300 60%,#c66a00);box-shadow:0 0 20px 6px rgba(255,190,60,.9)}
+ background:radial-gradient(circle at 35% 30%,#fff,var(--bot-accent) 60%,var(--bot-mid));box-shadow:0 0 20px 6px var(--bot-glow)}
 .asmBolt{position:absolute;font-size:26px;opacity:0;pointer-events:none}
 #assembly.s1 .b1,#assembly.s2 .b2,#assembly.s3 .b3,#assembly.s4 .b4,#assembly.s5 .b5{animation:boltFly .6s ease-out}
 .b1{left:16%;top:44%}.b2{right:15%;top:20%}.b3{left:12%;top:34%}.b4{right:14%;bottom:22%}.b5{left:46%;top:6%}
@@ -405,6 +407,76 @@ footer{display:none}
  border-radius:14px;padding:9px 10px;margin:0 0 12px;color:var(--gold2)}
 @media(max-width:520px){.asmStage{height:240px}.asmBot{transform:translateX(-50%) scale(.88);transform-origin:bottom center}
  @keyframes asmDone{35%{transform:translateX(-50%) translateY(-14px) scale(.93)}70%{transform:translateX(-50%) scale(.9)}}}
+
+/* ===== v8 로봇 종류별 조립 이미지 ===== */
+#assembly .asmStage{box-shadow:inset 0 0 0 2px var(--bot-accent),inset 0 -34px 54px rgba(0,0,0,.28)}
+#assembly.rarity-rare .asmStage{box-shadow:inset 0 0 0 3px #7fe3ff,inset 0 0 64px rgba(90,200,255,.42)}
+#assembly.rarity-epic .asmStage{box-shadow:inset 0 0 0 3px #ffd54f,inset 0 0 78px rgba(255,190,60,.52)}
+#assembly.rarity-epic.s5 .asmBot{filter:drop-shadow(0 0 18px rgba(255,213,79,.9))}
+#assembly.rarity-rare.s5 .asmBot{filter:drop-shadow(0 0 14px rgba(127,227,255,.85))}
+#asmEmblem{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;
+ background:radial-gradient(circle at 36% 28%,rgba(255,255,255,.5),rgba(255,255,255,.14) 58%,rgba(0,0,0,.16));
+ border:2px solid rgba(255,255,255,.55);box-shadow:inset 0 3px 8px rgba(255,255,255,.45),0 6px 14px rgba(0,0,0,.35);
+ filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
+.p-badge{left:34px;bottom:102px;width:36px;height:36px;border-radius:50%;z-index:6;display:flex;align-items:center;justify-content:center;
+ font-size:20px;background:radial-gradient(circle at 35% 28%,#fff,var(--bot-accent) 62%,var(--bot-mid));
+ border:2px solid rgba(255,255,255,.8);box-shadow:0 6px 14px rgba(0,0,0,.42);transform:scale(.25) rotate(-50deg)}
+#assembly.s1 .p-badge,#assembly.s2 .p-badge,#assembly.s3 .p-badge,#assembly.s4 .p-badge,#assembly.s5 .p-badge{opacity:1;transform:scale(1) rotate(-8deg)}
+.p-hat{left:50%;bottom:196px;width:104px;height:52px;z-index:7;display:flex;align-items:flex-end;justify-content:center;
+ font-size:50px;line-height:1;transform:translate(-50%,-76px) rotate(-14deg);filter:drop-shadow(0 7px 5px rgba(0,0,0,.45))}
+#assembly.s2 .p-hat,#assembly.s3 .p-hat,#assembly.s4 .p-hat,#assembly.s5 .p-hat{opacity:1;transform:translate(-50%,0) rotate(-4deg)}
+#assembly.has-hat .p-ant{display:none}
+.p-glasses{left:50%;bottom:156px;width:112px;height:42px;z-index:7;text-align:center;font-size:44px;line-height:1;
+ transform:translate(-50%,-58px) rotate(8deg);filter:drop-shadow(0 5px 4px rgba(0,0,0,.45))}
+#assembly.look-checker.s2 .p-glasses,#assembly.look-checker.s3 .p-glasses,
+#assembly.look-checker.s4 .p-glasses,#assembly.look-checker.s5 .p-glasses{opacity:1;transform:translate(-50%,0) rotate(0)}
+.p-tool{right:-10px;bottom:42px;z-index:8;font-size:50px;line-height:1;transform:translate(96px,-54px) rotate(58deg);
+ filter:drop-shadow(0 8px 5px rgba(0,0,0,.5))}
+#assembly.s3 .p-tool,#assembly.s4 .p-tool,#assembly.s5 .p-tool{opacity:1;transform:translate(0,0) rotate(-10deg)}
+.p-cape{left:50%;bottom:14px;width:138px;height:150px;z-index:0;opacity:0;transform:translate(-50%,34px) scale(.72);
+ background:linear-gradient(180deg,#a51f35,#4d0d1d);clip-path:polygon(18% 0,82% 0,100% 100%,72% 88%,50% 100%,28% 88%,0 100%);
+ filter:drop-shadow(0 12px 12px rgba(0,0,0,.45))}
+#assembly.look-king.s1 .p-cape,#assembly.look-king.s2 .p-cape,#assembly.look-king.s3 .p-cape,
+#assembly.look-king.s4 .p-cape,#assembly.look-king.s5 .p-cape{opacity:.96;transform:translate(-50%,0) scale(1)}
+.asmAura{position:absolute;z-index:9;font-size:30px;opacity:0;pointer-events:none;filter:drop-shadow(0 4px 4px rgba(0,0,0,.45))}
+.asmAura.a1{left:13%;top:18%}.asmAura.a2{right:13%;top:12%;font-size:24px}.asmAura.a3{right:18%;bottom:24%}
+#assembly.s5 .asmAura{opacity:1;animation:auraFloat 1.15s ease-in-out infinite}
+#assembly.s5 .asmAura.a2{animation-delay:.18s}#assembly.s5 .asmAura.a3{animation-delay:.36s}
+#assembly.rarity-epic .asmAura{font-size:38px}
+@keyframes auraFloat{50%{transform:translateY(-13px) rotate(-9deg) scale(1.18)}}
+/* 종류별 색과 실루엣 */
+#assembly.look-builder{--bot-main:#ff7043;--bot-mid:#d84315;--bot-dark:#7c1a12;--bot-edge:#4e0d08;--bot-light:#fff3e0;--bot-metal:#b0bec5;--bot-accent:#ffd54f;--bot-eye:#7fe3ff;--bot-glow:rgba(255,183,77,.9)}
+#assembly.look-painter{--bot-main:#ff7ab6;--bot-mid:#c2187a;--bot-dark:#7b104d;--bot-edge:#560b37;--bot-light:#fff0f7;--bot-metal:#d98bb8;--bot-accent:#ffd54f;--bot-eye:#ff9de2;--bot-glow:rgba(255,122,182,.9)}
+#assembly.look-painter .p-head{border-radius:38px 38px 24px 24px}
+#assembly.look-painter .p-body{background:radial-gradient(circle at 20% 26%,#fff176 0 10px,transparent 11px),radial-gradient(circle at 82% 34%,#4fc3f7 0 9px,transparent 10px),radial-gradient(circle at 72% 82%,#69f0ae 0 8px,transparent 9px),linear-gradient(165deg,var(--bot-main),var(--bot-mid) 58%,var(--bot-dark))}
+#assembly.look-checker{--bot-main:#26c6da;--bot-mid:#00838f;--bot-dark:#004d5a;--bot-edge:#00323b;--bot-light:#e0f7fa;--bot-metal:#80cbc4;--bot-accent:#ffee58;--bot-eye:#a7ffeb;--bot-glow:rgba(38,198,218,.9)}
+#assembly.look-checker .p-head .eye{width:21px;height:25px;top:17px}
+#assembly.look-checker .p-head .eye.l{left:18px}#assembly.look-checker .p-head .eye.r{right:18px}
+#assembly.look-packer{--bot-main:#d7a05a;--bot-mid:#a66a2c;--bot-dark:#6d4218;--bot-edge:#452806;--bot-light:#fff3e0;--bot-metal:#bcaaa4;--bot-accent:#ef5350;--bot-eye:#ffe082;--bot-glow:rgba(215,160,90,.9)}
+#assembly.look-packer .p-body{border-radius:11px;background:repeating-linear-gradient(90deg,transparent 0 43px,rgba(255,255,255,.42) 43px 58px,transparent 58px),linear-gradient(165deg,var(--bot-main),var(--bot-mid) 58%,var(--bot-dark))}
+#assembly.look-packer .p-head{border-radius:18px}
+#assembly.look-tinker{--bot-main:#ffb300;--bot-mid:#ef6c00;--bot-dark:#6d3b00;--bot-edge:#3e2400;--bot-light:#fff8e1;--bot-metal:#90a4ae;--bot-accent:#ff5722;--bot-eye:#fff176;--bot-glow:rgba(255,179,0,.92)}
+#assembly.look-tinker .p-body{width:118px;border-radius:18px}
+#assembly.look-tinker .p-armL,#assembly.look-tinker .p-armR{width:31px}
+#assembly.look-tinker .p-legL,#assembly.look-tinker .p-legR{width:38px}
+#assembly.look-tinker .p-legL{left:36px}#assembly.look-tinker .p-legR{right:36px}
+#assembly.look-rainbow{--bot-main:#ab47bc;--bot-mid:#5e35b1;--bot-dark:#311b92;--bot-edge:#4527a0;--bot-light:#ffffff;--bot-metal:#b39ddb;--bot-accent:#ff4081;--bot-eye:#ea80fc;--bot-glow:rgba(234,128,252,.9)}
+#assembly.look-rainbow .p-body{background:linear-gradient(180deg,#ef5350,#ff9800,#ffee58,#66bb6a,#42a5f5,#ab47bc)}
+#assembly.look-rainbow .p-armL,#assembly.look-rainbow .p-armR{background:linear-gradient(180deg,#ef5350,#ffee58,#42a5f5,#ab47bc)}
+#assembly.look-sparkle{--bot-main:#ba68c8;--bot-mid:#7b1fa2;--bot-dark:#4a148c;--bot-edge:#2a0752;--bot-light:#f3e5f5;--bot-metal:#ce93d8;--bot-accent:#80deea;--bot-eye:#b9f6ca;--bot-glow:rgba(128,222,234,.95)}
+#assembly.look-sparkle .p-head{border-radius:42px 42px 26px 26px}
+#assembly.look-sparkle .p-body{background:radial-gradient(circle at 24% 24%,#fff 0 4px,transparent 5px),radial-gradient(circle at 78% 38%,#80deea 0 5px,transparent 6px),radial-gradient(circle at 62% 80%,#fff59d 0 4px,transparent 5px),linear-gradient(165deg,var(--bot-main),var(--bot-mid) 58%,var(--bot-dark))}
+#assembly.look-bolt{--bot-main:#ffee58;--bot-mid:#fbc02d;--bot-dark:#6d4c00;--bot-edge:#3e2723;--bot-light:#fffde7;--bot-metal:#616161;--bot-accent:#ffea00;--bot-eye:#ffff8d;--bot-glow:rgba(255,234,0,.95)}
+#assembly.look-bolt .p-body{clip-path:polygon(8% 0,92% 0,100% 76%,78% 100%,22% 100%,0 76%)}
+#assembly.look-bolt.s3 .p-armL,#assembly.look-bolt.s4 .p-armL,#assembly.look-bolt.s5 .p-armL{transform:rotate(30deg)}
+#assembly.look-bolt.s3 .p-armR,#assembly.look-bolt.s4 .p-armR,#assembly.look-bolt.s5 .p-armR{transform:rotate(-30deg)}
+#assembly.look-bolt .p-legL,#assembly.look-bolt .p-legR{width:23px}
+#assembly.look-king{--bot-main:#c62828;--bot-mid:#8e0000;--bot-dark:#4d0000;--bot-edge:#5d4037;--bot-light:#fff8e1;--bot-metal:#d4af37;--bot-accent:#ffd54f;--bot-eye:#ffe082;--bot-glow:rgba(255,213,79,.95)}
+#assembly.look-king .p-body{width:116px;box-shadow:inset 0 0 0 5px rgba(255,213,79,.85),inset 0 10px 16px rgba(255,255,255,.28),0 14px 22px rgba(0,0,0,.45)}
+#assembly.look-king .p-head{border-color:#8d6e00}
+#assembly.look-artist{--bot-main:#7e57c2;--bot-mid:#512da8;--bot-dark:#311b92;--bot-edge:#1b0b4d;--bot-light:#ede7f6;--bot-metal:#b39ddb;--bot-accent:#ff80ab;--bot-eye:#ea80fc;--bot-glow:rgba(255,128,171,.9)}
+#assembly.look-artist .p-head{border-radius:40px 22px 32px 20px}
+#assembly.look-artist .p-body{background:radial-gradient(ellipse at 24% 30%,#ff80ab 0 13px,transparent 14px),radial-gradient(ellipse at 80% 62%,#4fc3f7 0 12px,transparent 13px),radial-gradient(ellipse at 48% 86%,#fff176 0 10px,transparent 11px),linear-gradient(165deg,var(--bot-main),var(--bot-mid) 58%,var(--bot-dark))}
 
 /* ===== v6 장난감 주문 과정: 도착·제작·포장·배송 ===== */
 #stageBelt{position:absolute;left:0;right:0;bottom:0;height:38px;z-index:4;pointer-events:none;overflow:hidden;
@@ -649,7 +721,7 @@ footer{display:none}
   <p><button class="ghost" id="refreshBtn">🔄 다른 로봇 보기 (부품 3)</button>
      <button class="ghost" id="resetBtn">↺ 처음부터</button></p></section>
 </main>
-<footer>🤖 작은 로봇 공장 v7 · 손님 성격·날씨·선물 상자·희귀 로봇·시간 멈춤 · 진행 상황은 이 기기에 자동 저장돼요 💾</footer>
+<footer>🤖 작은 로봇 공장 v8 · 종류별 조립 이미지·손님 성격·날씨·선물 상자·희귀 로봇 · 진행 상황은 이 기기에 자동 저장돼요 💾</footer>
 <div id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
   <div class="introCard">
     <div class="bigBot">🤖🏭</div>
@@ -658,7 +730,7 @@ footer{display:none}
     <p class="asmDemo">🔩 부품 + ⚙️ 몸통 + 🤖 머리 + 🦾 팔·다리 = 🎉 로봇 완성!</p>
     <ol class="howto">
       <li><span class="no">1</span><span>📦 <b>부품 모으기</b>를 눌러 부품을 모으세요. 연달아 누르면 콤보 보너스!</span></li>
-      <li><span class="no">2</span><span>🔧 <b>조립</b> 탭에서 부품을 쓰면 <b>몸통 → 머리 → 팔 → 다리</b>가 하나씩 붙어 로봇이 완성돼요.</span></li>
+      <li><span class="no">2</span><span>🔧 <b>조립</b> 탭에서 부품을 쓰면 <b>몸통 → 머리 → 팔 → 다리</b>가 하나씩 붙어요. 로봇 종류마다 <b>색·모자·도구·표정</b>이 달라요.</span></li>
       <li><span class="no">3</span><span>🎒 <b>보관함</b>에서 로봇을 고르면 일터로 바로 가요. <b>빈자리</b>를 눌러 배치하세요.</span></li>
       <li><span class="no">4</span><span>💡 로봇 <b>특기와 일터가 맞으면 생산 2배!</b> 네 일터가 모두 차면 +50% 보너스예요.</span></li>
       <li><span class="no">5</span><span>🧸 장난감 주문은 <b>📋 도착 → 🔧 제작 → 📦 포장 → 🚚 배송</b> 순서로 움직여요. 주문 카드의 <b>🎬 과정 보기</b>를 누르면 전 과정을 볼 수 있어요.</span></li>
@@ -675,12 +747,18 @@ footer{display:none}
   <p id="asmStep">부품을 가져오는 중이에요</p>
   <div class="asmStage" aria-hidden="true">
    <div class="asmBot">
+    <div class="asmPart p-cape"></div>
     <div class="asmPart p-ant"></div>
     <div class="asmPart p-head"><div class="face"><span class="eye l"></span><span class="eye r"></span><span class="mouth"></span></div></div>
+    <div class="asmPart p-glasses">👓</div>
+    <div class="asmPart p-hat" id="asmHat"></div>
     <div class="asmPart p-armL"></div><div class="asmPart p-armR"></div>
-    <div class="asmPart p-body">⚙️</div>
+    <div class="asmPart p-body"><span id="asmEmblem">⚙️</span></div>
+    <div class="asmPart p-badge" id="asmBadge">🔩</div>
+    <div class="asmPart p-tool" id="asmTool">🔧</div>
     <div class="asmPart p-legL"></div><div class="asmPart p-legR"></div>
    </div>
+   <span class="asmAura a1">✨</span><span class="asmAura a2">✨</span><span class="asmAura a3">✨</span>
    <span class="asmBolt b1">🔩</span><span class="asmBolt b2">🔩</span><span class="asmBolt b3">✨</span><span class="asmBolt b4">🔩</span><span class="asmBolt b5">⭐</span>
   </div>
   <div class="asmSteps" id="asmSteps"><span>1 몸통</span><span>2 머리</span><span>3 팔</span><span>4 다리</span><span>5 전원 ON</span></div>
@@ -709,7 +787,7 @@ footer{display:none}
 <p><b>목표:</b> 시간 안에 주문만큼 장난감을 만드세요. 세 번 놓치면 공장이 문을 닫습니다.</p>
 <ol>
 <li>📦 부품 모으기를 연달아 누르면 <b>콤보</b>가 쌓이고 피버 게이지가 찹니다.</li>
-<li>🔧 조립 탭에서 부품을 쓰면 몸통·머리·팔·다리가 붙는 <b>조립 장면</b>이 나와요. 완성되면 보관함에서 골라 일터 빈자리를 누르세요.</li>
+<li>🔧 조립 탭에서 부품을 쓰면 몸통·머리·팔·다리가 붙는 <b>조립 장면</b>이 나와요. 조립이·색칠이·꼼꼼이·포장이 등 종류마다 색·모자·도구·표정이 다르고, 희귀·전설은 빛나는 오라가 붙어요. 완성되면 보관함에서 골라 일터 빈자리를 누르세요.</li>
 <li>특기와 일터가 맞으면 <b>2배</b>, 일치 로봇마다 시너지 <b>+5%</b>, 네 일터 완성 시 <b>+50%</b>.</li>
 <li>🔥 피버 게이지가 가득 차면 <b>피버 부스트</b> — 12초 동안 생산 2배!</li>
 <li>⭐ 무대에 <b>황금 부품</b>이 나타나면 사라지기 전에 잡으세요.</li>
@@ -732,6 +810,19 @@ const TYPES=[
  {n:'뚝딱이',e:'⚙️',job:'build',pow:2,cost:24,lv:2},{n:'무지개',e:'🌈',job:'paint',pow:2,cost:24,lv:2},
  {n:'반짝이',e:'✨',job:'check',pow:2,cost:24,lv:3},{n:'번개',e:'⚡',job:'pack',pow:3,cost:40,lv:3},
  {n:'대장로봇',e:'👑',job:'build',pow:4,cost:65,lv:4},{n:'예술가',e:'🖌️',job:'paint',pow:4,cost:65,lv:4}];
+
+const BOT_LOOKS={
+ '조립이':{key:'builder',emblem:'⚙️',tool:'🔧',badge:'🔩',hat:'',aura:'✨',desc:'주황 몸통 · 렌치'},
+ '색칠이':{key:'painter',emblem:'🎨',tool:'🖌️',badge:'🌸',hat:'👒',aura:'💖',desc:'분홍 몸통 · 물감 모자 · 붓'},
+ '꼼꼼이':{key:'checker',emblem:'✅',tool:'🔍',badge:'👀',hat:'',aura:'🔎',desc:'청록 몸통 · 큰 눈 · 안경 · 돋보기'},
+ '포장이':{key:'packer',emblem:'📦',tool:'🎀',badge:'🏷️',hat:'🧢',aura:'🎁',desc:'상자색 몸통 · 테이프 줄 · 리본'},
+ '뚝딱이':{key:'tinker',emblem:'🛠️',tool:'🔨',badge:'⚙️',hat:'⛑️',aura:'💥',desc:'튼튼한 노랑 몸통 · 안전모 · 망치'},
+ '무지개':{key:'rainbow',emblem:'🌈',tool:'🖍️',badge:'⭐',hat:'☀️',aura:'🌈',desc:'무지개 몸통 · 햇님 모자 · 크레용'},
+ '반짝이':{key:'sparkle',emblem:'✨',tool:'🪄',badge:'💎',hat:'⭐',aura:'✨',desc:'보라 몸통 · 별 모자 · 마법봉'},
+ '번개':{key:'bolt',emblem:'⚡',tool:'🔋',badge:'💨',hat:'',aura:'⚡',desc:'노랑 몸통 · 번개 표식 · 배터리'},
+ '대장로봇':{key:'king',emblem:'🛡️',tool:'⚜️',badge:'🏅',hat:'👑',aura:'👑',desc:'왕관 · 망토 · 금테 몸통'},
+ '예술가':{key:'artist',emblem:'🖼️',tool:'🖌️',badge:'🎭',hat:'🎩',aura:'🎨',desc:'보라 물감 몸통 · 모자 · 붓'}};
+function botLook(bot){return BOT_LOOKS[bot?.n]||BOT_LOOKS[{build:'조립이',paint:'색칠이',check:'꼼꼼이',pack:'포장이'}[bot?.job]||'조립이']}
 const CHAPTERS=['백성의 장난감, 첫 주문','큰 공장의 방해','새 부품, 새 일터','마을 축제의 큰 주문','금맥 같은 황금 주문','로봇들과 지키는 공장'];
 const CUSTOMERS={
  normal:{e:'🧒',n:'평범한 손님',d:'차분히 기다려요'},
@@ -755,7 +846,7 @@ const ACH=[
  {id:'score1500',label:'점수 1,500점 달성',reward:60,test:()=>S.score>=1500},
  {id:'toys500',label:'장난감 500개 만들기',reward:80,test:()=>S.toys>=500}];
 let S,selected=null,sound=true,prevStats={},justPlaced=null,justBought=null;
-let combo=0,lastCollect=0,feverUntil=0,goldenTimer=null,paused=false,assembling=false,asmTimers=[];
+let combo=0,lastCollect=0,feverUntil=0,goldenTimer=null,paused=false,assembling=false,asmTimers=[],asmLookClass='';
 let orderCine=false,cineTimers=[],prevOrderFloor=0,lastToySfx=0,giftTimer=null,freezeUntil=0,wasFrozen=false,lastRainbowToy=0,traitCache='';
 
 /* 먼지 입자 */
@@ -986,7 +1077,7 @@ function render(){
    :`<div class="slot empty" data-st="${st.id}" data-i="${i}"><span><span class="plus">＋</span>빈자리<br><small>로봇을 골라 눌러요</small></span></div>`).join('')}</div>`).join('');
  $('bag').innerHTML=S.bag.length?S.bag.map(b=>{const cost=15+b.pow*10;return `<div class="item ${b.rarity||''} ${selected===b.uid?'sel':''} ${justBought===b.uid?'enter':''}" data-bag="${b.uid}"><div class="robot">${b.e}</div><b>${b.n}</b>${rarityLabel(b)}${stars(b)}<span class="pill">특기: ${ST.find(s=>s.id===b.job).n}</span><br><span class="pow">💪 힘 ${b.pow}</span><button class="upBtn" data-up="${b.uid}" ${S.parts<cost?'disabled':''}>⬆️ 강화 🔩${cost}</button></div>`}).join('')
   :'<p>보관함이 비었어요. 🔧 조립 탭에서 부품을 써서 로봇을 만들어 보세요.</p>';
- $('shop').innerHTML=S.shop.map((t,i)=>`<div class="item"><div class="robot">${t.e}</div><b>${t.n}</b><br><small>⚙️몸통+🤖머리+🦾팔·다리 조립<br>✨ 가끔 희귀·👑 전설 로봇!</small><br><span class="pill">특기: ${ST.find(s=>s.id===t.job).n}</span><br><span class="pow">💪 힘 ${t.pow}</span><br><button data-buy="${i}" ${S.parts<t.cost?'disabled':''}>🔩 ${t.cost} 부품으로 사기</button></div>`).join('');
+ $('shop').innerHTML=S.shop.map((t,i)=>`<div class="item"><div class="robot">${t.e}</div><b>${t.n}</b><br><small>🎭 ${botLook(t).desc}<br>✨ 가끔 희귀·👑 전설 로봇!</small><br><span class="pill">특기: ${ST.find(s=>s.id===t.job).n}</span><br><span class="pow">💪 힘 ${t.pow}</span><br><button data-buy="${i}" ${S.parts<t.cost?'disabled':''}>🔩 ${t.cost} 부품으로 사기</button></div>`).join('');
  document.querySelectorAll('[data-bag]').forEach(el=>el.onclick=e=>{
   if(e.target.closest('[data-up]'))return;initAudio();
   selected=selected==el.dataset.bag?null:+el.dataset.bag;sfx.select();render();if(selected)switchTab('stationsCard')});
@@ -1012,13 +1103,18 @@ function slotClick(st,i,el){initAudio();const cur=S.slots[st][i];
 const ASM_STEPS=['⚙️ 몸통을 조립대에 올렸어요','🤖 머리를 붙였어요','🦾 팔 두 개를 붙였어요','🦿 다리를 붙였어요','💡 전원 ON! 로봇 완성!'];
 function asmClank(step){tone(220+step*70,0,.14,'square',.09,110);noiseBurst(0,.09,.13,900+step*350,2);
  if(step===5)sfx.buy()}
-function startAssembly(bot){assembling=true;const box=$('assembly');
- box.className='show';$('asmTitle').textContent=`🔧 ${bot.rarity==='epic'?'👑 전설 ':bot.rarity==='rare'?'✨ 희귀 ':''}${bot.n} 조립 중…`;
- $('asmStep').textContent='부품을 가져오는 중이에요';
+function startAssembly(bot){assembling=true;const box=$('assembly'),look=botLook(bot);
+ asmLookClass=`look-${look.key} rarity-${bot.rarity||'common'}${look.hat?' has-hat':''}`;
+ box.className='show '+asmLookClass;
+ $('asmEmblem').textContent=look.emblem;$('asmTool').textContent=look.tool;
+ $('asmBadge').textContent=look.badge;$('asmHat').textContent=look.hat;
+ document.querySelectorAll('.asmAura').forEach((x,j)=>x.textContent=[look.aura,'✨',look.aura][j]);
+ $('asmTitle').textContent=`🔧 ${bot.rarity==='epic'?'👑 전설 ':bot.rarity==='rare'?'✨ 희귀 ':''}${bot.n} 조립 중…`;
+ $('asmStep').textContent=`${bot.e} ${look.desc} · 부품을 가져오는 중이에요`;
  [...$('asmSteps').children].forEach(x=>x.className='');
  asmTimers.forEach(clearTimeout);asmTimers=[];
  ASM_STEPS.forEach((txt,idx)=>{asmTimers.push(setTimeout(()=>{const step=idx+1;
-   box.className='show s'+step;$('asmStep').textContent=txt;asmClank(step);
+   box.className='show '+asmLookClass+' s'+step;$('asmStep').textContent=txt;asmClank(step);
    [...$('asmSteps').children].forEach((x,j)=>x.className=j<step-1?'done':j===step-1?'on':'');
    if(step===5){const rareTxt=bot.rarity==='epic'?'👑 전설 로봇':bot.rarity==='rare'?'✨ 희귀 로봇':'로봇';
     $('asmTitle').textContent=`🎉 ${rareTxt} ${bot.n} 완성!`;confetti(bot.rarity==='epic'?130:bot.rarity==='rare'?85:55);
@@ -1027,7 +1123,7 @@ function startAssembly(bot){assembling=true;const box=$('assembly');
     [...$('asmSteps').children].forEach(x=>x.className='done')}
   },450+idx*620))})}
 function finishAssembly(){asmTimers.forEach(clearTimeout);asmTimers=[];
- assembling=false;$('assembly').className='';switchTab('bagCard');render()}
+ assembling=false;asmLookClass='';$('assembly').className='';switchTab('bagCard');render()}
 $('asmDoneBtn').onclick=finishAssembly;
 $('asmSkip').onclick=()=>{if(assembling)finishAssembly()};
 function buy(i,el){initAudio();const t=S.shop[i];if(assembling)return;
