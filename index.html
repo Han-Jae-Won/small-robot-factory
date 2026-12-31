@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- robot-factory-v6-20261231 : 장난감 주문 과정(도착·제작·포장·배송) 다이나믹 애니메이션·컨베이어 벨트 (저장 키 robot-factory 유지) -->
+<!-- robot-factory-v7-20261231 : 손님 성격·공장 날씨·연속 성공 등급·선물 상자·희귀 로봇·시간 멈춤·업적 (저장 키 robot-factory 유지) -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#141a2e">
 <title>작은 로봇 공장 🤖🏭</title>
@@ -511,6 +511,42 @@ footer{display:none}
 @media(max-width:520px){.cineScene{height:196px}.cineFactory{font-size:58px}.cineCustomer{font-size:48px}
  .cineTruck{font-size:56px}.cineBox{font-size:46px}.cineTitle{font-size:22px}.cineText{font-size:14px}
  .cineSteps span{font-size:12px}}
+
+/* ===== v7 재미 요소: 손님·날씨·선물·희귀 로봇·스킬·업적 ===== */
+.traitLine{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.traitChip{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:1000;padding:3px 9px;border-radius:99px;
+ background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;white-space:nowrap}
+.traitChip.customer{background:linear-gradient(90deg,rgba(224,74,58,.75),rgba(232,161,60,.75));border-color:var(--gold)}
+.traitChip.weather{background:linear-gradient(90deg,rgba(45,105,180,.8),rgba(80,180,220,.7));border-color:#8fd8ff}
+.traitChip.streak{background:linear-gradient(90deg,#b3271e,#ff7043);border-color:#ffb74d;animation:streakPulse .8s ease-in-out infinite}
+.traitChip.grade{background:linear-gradient(90deg,#c98a00,#ffd54f);color:#4a3200;border-color:#fff0b3}
+@keyframes streakPulse{50%{transform:scale(1.07);filter:brightness(1.18)}}
+#missionLine{margin-top:8px;font-size:12px;font-weight:900;color:#ffe9b0;background:rgba(232,184,75,.14);
+ border:1px dashed rgba(232,184,75,.65);border-radius:10px;padding:5px 8px;line-height:1.35}
+#giftBox{position:absolute;z-index:10;width:68px;height:68px;border-radius:20px;font-size:40px;padding:0;display:none;
+ background:radial-gradient(circle at 36% 28%,#fff,#ffb3d9 45%,#e04a8f 78%,#9c245f);
+ box-shadow:0 0 32px 10px rgba(255,110,190,.65),0 14px 24px rgba(0,0,0,.5);animation:giftBounce .55s ease-in-out infinite}
+@keyframes giftBounce{50%{transform:translateY(-14px) rotate(-7deg) scale(1.08)}}
+#skillBtn{position:absolute;left:16px;bottom:54px;z-index:9;padding:11px 15px;border-radius:99px;font-size:15px;
+ background:linear-gradient(180deg,#7e57c2,#4527a0);box-shadow:0 4px 0 #24124f,0 10px 22px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.5)}
+#skillBtn.ready{animation:skillReady 1s ease-in-out infinite}
+#skillBtn.active{background:linear-gradient(180deg,#4fc3f7,#0277bd);box-shadow:0 4px 0 #014a75,0 0 26px rgba(90,200,255,.85)}
+@keyframes skillReady{50%{transform:scale(1.06);filter:brightness(1.22)}}
+.stage.frozen{box-shadow:var(--shadow),inset 0 0 0 3px rgba(127,227,255,.9),inset 0 0 70px rgba(90,200,255,.45)}
+.stage.frozen::after{content:"⏸️ 시간 멈춤!";position:absolute;left:50%;top:58px;transform:translateX(-50%);z-index:11;
+ background:rgba(2,80,120,.88);color:#dff6ff;border:1px solid #7fe3ff;border-radius:99px;padding:6px 16px;
+ font-size:17px;font-weight:1000;pointer-events:none;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.item.rare{border-color:#7fe3ff;box-shadow:0 0 0 1px rgba(127,227,255,.55),0 12px 28px rgba(0,120,180,.45)}
+.item.epic{border-color:#ffd54f;background:linear-gradient(180deg,rgba(255,213,79,.28),rgba(179,39,30,.18));
+ box-shadow:0 0 0 2px rgba(255,213,79,.65),0 0 30px rgba(255,190,60,.55),0 14px 30px rgba(0,0,0,.45)}
+.rarity{display:inline-block;font-size:12px;font-weight:1000;padding:2px 9px;border-radius:99px;margin:2px 0 3px}
+.rarity.rare{background:#b3e5fc;color:#014a75}.rarity.epic{background:linear-gradient(90deg,#c98a00,#ffd54f);color:#4a3200}
+.slot .rarity{font-size:11px;padding:1px 7px;margin-left:5px;vertical-align:2px}
+.floatTxt.crit{font-size:38px;color:#ffe29a;text-shadow:0 3px 0 #b3271e,0 8px 22px rgba(0,0,0,.7)}
+@media(max-width:820px){#giftBox{width:58px;height:58px;font-size:34px;border-radius:17px}
+ #skillBtn{left:8px;bottom:42px;padding:9px 12px;font-size:13px}
+ .traitChip{font-size:11px;padding:2px 7px}#missionLine{font-size:11px;padding:4px 6px}
+ .stage.frozen::after{top:48px;font-size:14px;padding:5px 12px}}
 </style></head><body>
 <header>
   <span class="logo">🤖</span><h1>작은 로봇 공장</h1>
@@ -549,9 +585,12 @@ footer{display:none}
     <div class="bar"><i id="objBar"></i><span id="objPct"></span></div>
     <div class="d" style="margin-top:8px">🔥 피버 게이지</div>
     <div class="bar feverBar"><i id="feverBar"></i><span id="feverPct"></span></div>
+    <div id="missionLine">🏆 업적을 모아 보세요</div>
   </div>
   <div class="combo" id="combo"></div>
   <button id="golden" title="황금 부품! 눌러서 잡으세요">⭐</button>
+  <button id="giftBox" title="선물 상자! 눌러서 열어 보세요">🎁</button>
+  <button id="skillBtn" title="6초 동안 주문 시간만 멈춰요">⏸️ 시간 멈춤 ×1</button>
   <div class="bubble" id="bubble">지우: 로봇을 특기에 맞는 일터에 놓아줘!</div>
   <div class="hero"><div class="heroBot">
     <div class="ant"></div>
@@ -581,7 +620,7 @@ footer{display:none}
 
 <section class="card orderCard" id="orderCard">
   <div class="orderRow"><div><span id="orderTitle"></span><span class="kind" id="orderKind"></span>
-    <div id="orderText"></div></div><button class="ghost" id="flowBtn" title="주문 도착부터 배송까지 보기">🎬 과정 보기</button><b id="timer"></b></div>
+    <div id="orderText"></div><div class="traitLine" id="traitLine"></div></div><button class="ghost" id="flowBtn" title="주문 도착부터 배송까지 보기">🎬 과정 보기</button><b id="timer"></b></div>
   <div class="bar"><i id="orderBar"></i><span id="orderPct"></span></div>
   <div class="orderFlow" aria-label="장난감 주문 과정">
     <div class="flowTrack"><span id="flowToy">📋</span><span class="flowBox">📦</span><span class="flowTruck">🚚</span></div>
@@ -610,7 +649,7 @@ footer{display:none}
   <p><button class="ghost" id="refreshBtn">🔄 다른 로봇 보기 (부품 3)</button>
      <button class="ghost" id="resetBtn">↺ 처음부터</button></p></section>
 </main>
-<footer>🤖 작은 로봇 공장 v6 · 주문 도착→제작→포장→배송 · 황금 부품 ⭐이 나타나면 빨리 잡으세요 · 진행 상황은 이 기기에 자동 저장돼요 💾</footer>
+<footer>🤖 작은 로봇 공장 v7 · 손님 성격·날씨·선물 상자·희귀 로봇·시간 멈춤 · 진행 상황은 이 기기에 자동 저장돼요 💾</footer>
 <div id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
   <div class="introCard">
     <div class="bigBot">🤖🏭</div>
@@ -624,6 +663,7 @@ footer{display:none}
       <li><span class="no">4</span><span>💡 로봇 <b>특기와 일터가 맞으면 생산 2배!</b> 네 일터가 모두 차면 +50% 보너스예요.</span></li>
       <li><span class="no">5</span><span>🧸 장난감 주문은 <b>📋 도착 → 🔧 제작 → 📦 포장 → 🚚 배송</b> 순서로 움직여요. 주문 카드의 <b>🎬 과정 보기</b>를 누르면 전 과정을 볼 수 있어요.</span></li>
       <li><span class="no">6</span><span>⏰ 시간 안에 주문을 완성하세요. 🔥 피버가 차면 <b>피버 부스트</b>로 생산 2배! 세 번 놓치면 게임 오버예요.</span></li>
+      <li><span class="no">7</span><span>🎁 주문마다 <b>손님 성격과 공장 날씨</b>가 달라요. 선물 상자·희귀 로봇·연속 성공 등급·⏸️ 시간 멈춤을 노려 보세요!</span></li>
     </ol>
     <button class="big" id="startBtn">🚀 게임 시작</button>
     <p class="note">스크롤 없이 한 화면에서 플레이해요 · 진행 상황은 자동 저장돼요</p>
@@ -675,6 +715,9 @@ footer{display:none}
 <li>⭐ 무대에 <b>황금 부품</b>이 나타나면 사라지기 전에 잡으세요.</li>
 <li>⬆️ 보관함 로봇을 강화하면 힘이 세집니다. 긴급·황금 주문은 보상이 큽니다.</li>
 <li>🧸 주문 과정은 <b>📋 도착 → 🔧 제작 → 📦 포장 → 🚚 배송</b>으로 보여요. 주문 카드의 <b>🎬 과정 보기</b>로 언제든 다시 볼 수 있어요.</li>
+<li>🎁 주문마다 손님 성격(급해요·큰손·꼼꼼해요·응원해요)과 날씨(맑음·부품 비·축제·무지개)가 바뀝니다.</li>
+<li>🏆 빨리 완성하면 S등급, 연속 성공하면 보상이 커져요. 선물 상자와 희귀·전설 로봇, 업적 보상도 있어요.</li>
+<li>⏸️ 시간 멈춤은 6초 동안 주문 시간만 멈추고 생산은 계속돼요. 마지막 10초에는 스퍼트 보너스가 붙어요.</li>
 </ol>
 <button class="big" onclick="help.close()">알겠어요, 시작! 🚀</button></dialog>
 
@@ -690,9 +733,30 @@ const TYPES=[
  {n:'반짝이',e:'✨',job:'check',pow:2,cost:24,lv:3},{n:'번개',e:'⚡',job:'pack',pow:3,cost:40,lv:3},
  {n:'대장로봇',e:'👑',job:'build',pow:4,cost:65,lv:4},{n:'예술가',e:'🖌️',job:'paint',pow:4,cost:65,lv:4}];
 const CHAPTERS=['백성의 장난감, 첫 주문','큰 공장의 방해','새 부품, 새 일터','마을 축제의 큰 주문','금맥 같은 황금 주문','로봇들과 지키는 공장'];
+const CUSTOMERS={
+ normal:{e:'🧒',n:'평범한 손님',d:'차분히 기다려요'},
+ hurry:{e:'⏰',n:'급해요',d:'시간 짧음 · 보상 +40%'},
+ big:{e:'💰',n:'큰손',d:'주문 많음 · 보상 +60%'},
+ detail:{e:'🔍',n:'꼼꼼해요',d:'특기 시너지 2배'},
+ cheer:{e:'📣',n:'응원해요',d:'피버 1.5배로 차요'}};
+const WEATHERS={
+ sunny:{e:'☀️',n:'맑음',d:'생산 +10%'},
+ rain:{e:'🌧️',n:'부품 비',d:'부품 모으기 +3'},
+ festival:{e:'🎉',n:'축제',d:'주문 점수 +50%'},
+ rainbow:{e:'🌈',n:'무지개',d:'황금 부품 자주·보상 ↑'}};
+const ACH=[
+ {id:'toys100',label:'장난감 100개 만들기',reward:25,test:()=>S.toys>=100},
+ {id:'combo25',label:'25콤보 달성',reward:30,test:()=>(S.bestCombo||0)>=25},
+ {id:'gold3',label:'황금 부품 3개 잡기',reward:35,test:()=>(S.goldenCaught||0)>=3},
+ {id:'gift3',label:'선물 상자 3개 열기',reward:35,test:()=>(S.giftCaught||0)>=3},
+ {id:'streak3',label:'주문 3번 연속 성공',reward:45,test:()=>(S.bestStreak||0)>=3},
+ {id:'rare1',label:'희귀·전설 로봇 만나기',reward:40,test:()=>(S.rareBots||0)>=1},
+ {id:'match4',label:'특기 맞는 로봇 4대 배치',reward:50,test:()=>matchedCount()>=4},
+ {id:'score1500',label:'점수 1,500점 달성',reward:60,test:()=>S.score>=1500},
+ {id:'toys500',label:'장난감 500개 만들기',reward:80,test:()=>S.toys>=500}];
 let S,selected=null,sound=true,prevStats={},justPlaced=null,justBought=null;
 let combo=0,lastCollect=0,feverUntil=0,goldenTimer=null,paused=false,assembling=false,asmTimers=[];
-let orderCine=false,cineTimers=[],prevOrderFloor=0,lastToySfx=0;
+let orderCine=false,cineTimers=[],prevOrderFloor=0,lastToySfx=0,giftTimer=null,freezeUntil=0,wasFrozen=false,lastRainbowToy=0,traitCache='';
 
 /* 먼지 입자 */
 (()=>{let h='';for(let i=0;i<26;i++)h+=`<i style="left:${Math.random()*100}%;bottom:${8+Math.random()*46}%;animation-duration:${5+Math.random()*7}s;animation-delay:${Math.random()*6}s"></i>`;
@@ -705,32 +769,45 @@ $('stage').addEventListener('pointermove',e=>{const r=$('stage').getBoundingClie
 
 /* ---------- 상태 ---------- */
 function orderKindOf(level){return level%5===0?'golden':level%3===0?'urgent':'normal'}
-function fresh(){return{parts:30,toys:0,score:0,hearts:3,level:1,order:0,goal:12,time:75,
- bag:[{...TYPES[0],uid:1,up:0}],slots:{build:[null],paint:[null],check:[null],pack:[null]},
- shop:[],uid:2,fever:0,bestCombo:0,goldenCaught:0}}
+function fresh(){return{parts:30,toys:0,score:0,hearts:3,level:1,order:0,goal:12,time:75,timeMax:75,
+ bag:[{...TYPES[0],uid:1,up:0,rarity:'common'}],slots:{build:[null],paint:[null],check:[null],pack:[null]},
+ shop:[],uid:2,fever:0,bestCombo:0,goldenCaught:0,customer:'normal',weather:'sunny',
+ streak:0,bestStreak:0,lastGrade:'',timeStop:1,ach:{},giftCaught:0,crits:0,rareBots:0}}
 function normalize(){const f=fresh();for(const k in f)if(S[k]===undefined)S[k]=f[k];
- S.bag.forEach(b=>b.up=b.up||0);Object.values(S.slots).flat().forEach(b=>{if(b)b.up=b.up||0});
+ if(!S.ach||typeof S.ach!=='object')S.ach={};
+ if(!CUSTOMERS[S.customer])S.customer='normal';if(!WEATHERS[S.weather])S.weather='sunny';
+ S.bag.forEach(b=>{b.up=b.up||0;b.rarity=b.rarity||'common'});
+ Object.values(S.slots).flat().forEach(b=>{if(b){b.up=b.up||0;b.rarity=b.rarity||'common'}});
  if(!S.shop?.length)rollShop(true)}
 function save(){localStorage.setItem('robot-factory',JSON.stringify(S))}
 function load(){try{S=JSON.parse(localStorage.getItem('robot-factory'))||fresh()}catch{S=fresh()}normalize()}
 function rollShop(free){const pool=TYPES.filter(t=>(t.lv||1)<=S.level);
  S.shop=Array.from({length:3},()=>pool[Math.floor(Math.random()*pool.length)]);if(!free)S.parts-=3}
+function customer(){return CUSTOMERS[S.customer]||CUSTOMERS.normal}
+function weather(){return WEATHERS[S.weather]||WEATHERS.sunny}
+function rollTraits(){const ck=Object.keys(CUSTOMERS).filter(k=>k!=='normal'),wk=Object.keys(WEATHERS);
+ let c,w;do{c=ck[Math.floor(Math.random()*ck.length)]}while(c===S.customer&&Math.random()<.75);
+ do{w=wk[Math.floor(Math.random()*wk.length)]}while(w===S.weather&&Math.random()<.6);
+ S.customer=c;S.weather=w}
+function rarityLabel(b){return b?.rarity==='epic'?'<span class="rarity epic">👑 전설</span>':
+ b?.rarity==='rare'?'<span class="rarity rare">✨ 희귀</span>':''}
 function placed(){return Object.values(S.slots).flat().filter(Boolean)}
 function matchedCount(){let n=0;for(const st of ST)for(const b of S.slots[st.id])if(b&&b.job===st.id)n++;return n}
 function lineFull(){return ST.every(st=>S.slots[st.id].some(Boolean))}
 function feverOn(){return Date.now()<feverUntil}
 function rateParts(){let base=0;for(const st of ST)for(const b of S.slots[st.id])if(b)base+=b.pow*(b.job===st.id?2:.5);
- const syn=1+matchedCount()*.05,line=lineFull()?1.5:1,fev=feverOn()?2:1;
- return{base,syn,line,fev,total:base*syn*line*fev}}
+ const syn=1+matchedCount()*(S.customer==='detail'?.10:.05),line=lineFull()?1.5:1,fev=feverOn()?2:1;
+ const wea=S.weather==='sunny'?1.1:1,spurt=S.time<=10&&S.order<S.goal?1.25:1;
+ return{base,syn,line,fev,wea,spurt,total:base*syn*line*fev*wea*spurt}}
 function rate(){return rateParts().total}
-function addFever(n){S.fever=Math.min(100,(S.fever||0)+n)}
+function addFever(n){S.fever=Math.min(100,(S.fever||0)+n*(S.customer==='cheer'?1.5:1))}
 
 /* ---------- 효과 ---------- */
 let toastTimer=null;
 function toast(m){const t=$('toast');t.textContent=m;t.className='show';clearTimeout(toastTimer);
  toastTimer=setTimeout(()=>t.className='',2500)}
 function say(m){$('bubble').textContent='지우: '+m}
-function floatText(txt,x,y,color){const el=document.createElement('div');el.className='floatTxt';el.textContent=txt;
+function floatText(txt,x,y,color,cls){const el=document.createElement('div');el.className='floatTxt'+(cls?' '+cls:'');el.textContent=txt;
  el.style.left=x+'px';el.style.top=y+'px';if(color)el.style.color=color;$('fx').appendChild(el);
  setTimeout(()=>el.remove(),1200)}
 function floatAt(el,txt,color){if(!el)return;const r=el.getBoundingClientRect();
@@ -808,7 +885,12 @@ const sfx={
  makePop(){tone(mf(82+Math.floor(Math.random()*8)),0,.11,'triangle',.1);noiseBurst(0,.05,.05,5200,2)},
  tape(){noiseBurst(0,.22,.14,1900,.8);noiseBurst(.16,.14,.1,2600,1);tone(mf(76),.3,.12,'triangle',.1)},
  truck(){tone(150,0,.7,'sawtooth',.07,260);[72,72].forEach((m,i)=>tone(mf(m),.55+i*.22,.2,'square',.09))},
- delivered(){[76,81,88,93].forEach((m,i)=>tone(mf(m),i*.09,.3,'triangle',.14));noiseBurst(.3,.25,.05,7600,3)}};
+ delivered(){[76,81,88,93].forEach((m,i)=>tone(mf(m),i*.09,.3,'triangle',.14));noiseBurst(.3,.25,.05,7600,3)},
+ gift(){[79,84,88,93,100].forEach((m,i)=>tone(mf(m),i*.07,.32,'triangle',.15));noiseBurst(.25,.3,.07,8200,3)},
+ crit(){tone(220,0,.22,'square',.1,880);[88,95,100].forEach((m,i)=>tone(mf(m),.05+i*.05,.24,'triangle',.15));noiseBurst(0,.18,.1,6500,2)},
+ rare(){[72,79,86,91,98,103].forEach((m,i)=>tone(mf(m),i*.08,.38,'sine',.15));noiseBurst(.3,.45,.07,9000,3)},
+ timeStop(){tone(880,0,.55,'sine',.14,220);[93,88,81].forEach((m,i)=>tone(mf(m),i*.1,.3,'triangle',.11))},
+ achieve(){[76,81,88,93].forEach((m,i)=>tone(mf(m),i*.09,.34,'triangle',.14))}};
 const CHORDS=[[48,60,64,67],[43,59,62,67],[45,57,60,64],[41,57,60,65]];
 const MEL=[76,0,79,0,81,79,76,0,74,0,76,0,79,0,0,0,76,0,79,0,84,81,79,76,74,76,74,0,72,0,0,0];
 function bgNote(midi,when,dur,type,vol){if(!midi)return;const o=audio.createOscillator(),g=audio.createGain();
@@ -836,6 +918,14 @@ document.addEventListener('keydown',firstGesture);
 function setStat(id,val){const el=$(id);const changed=prevStats[id]!==undefined&&prevStats[id]!==val;
  el.textContent=val;if(changed){el.classList.remove('tick');void el.offsetWidth;el.classList.add('tick')}
  prevStats[id]=val}
+function nextAchievementText(){const a=ACH.find(x=>!S.ach[x.id]);
+ return a?`🏆 다음 업적: ${a.label} · 보상 🔩${a.reward}`:'🏆 업적을 모두 달성했어요!'}
+function checkAchievements(){let delay=0;
+ for(const a of ACH){if(S.ach[a.id]||!a.test())continue;
+  S.ach[a.id]=1;S.parts+=a.reward;delay+=850;
+  setTimeout(()=>{toast(`🏆 업적 달성! ${a.label} · 부품 +${a.reward}`);sfx.achieve();confetti(45);
+   say(`업적 달성! ${a.label}`);renderStats()},delay)}
+ if(delay)save()}
 function nextGoalText(){
  if(!placed().length)return'보관함 로봇을 일터에 배치하세요';
  if(matchedCount()<placed().length)return'특기가 맞는 일터로 로봇을 옮겨 보세요';
@@ -853,6 +943,17 @@ function renderStats(){
  kEl.textContent=kind==='golden'?'⭐ 황금 주문 · 보상 2배':kind==='urgent'?'⏱️ 긴급 주문 · 보상 +50%':'일반 주문';
  const flowStep=S.order>=S.goal?3:S.order/S.goal>=.72?2:S.order>0?1:0;
  $('orderText').textContent=`${['📋 주문 도착','🔧 제작 중','📦 포장 중','🚚 배송 중'][flowStep]} · 만든 장난감 ${Math.floor(S.order)} / ${S.goal}개`;
+ const cu=customer(),we=weather(),traitHtml=
+  `<span class="traitChip customer">${cu.e} ${cu.n} · ${cu.d}</span>`+
+  `<span class="traitChip weather">${we.e} ${we.n} · ${we.d}</span>`+
+  (S.streak>=2?`<span class="traitChip streak">🔥 ${S.streak}연속 성공</span>`:'')+
+  (S.lastGrade?`<span class="traitChip grade">🏅 지난 주문 ${S.lastGrade}등급</span>`:'');
+ if(traitHtml!==traitCache){traitCache=traitHtml;$('traitLine').innerHTML=traitHtml}
+ $('missionLine').textContent=nextAchievementText();
+ const frozen=Date.now()<freezeUntil,sk=$('skillBtn');
+ sk.textContent=frozen?`⏸️ 멈춤 ${Math.ceil((freezeUntil-Date.now())/1000)}초`:`⏸️ 시간 멈춤 ×${S.timeStop||0}`;
+ sk.classList.toggle('ready',(S.timeStop||0)>0&&!frozen);sk.classList.toggle('active',frozen);
+ sk.disabled=(S.timeStop||0)<=0&&!frozen;$('stage').classList.toggle('frozen',frozen);
  const timer=$('timer');timer.textContent=`⏰ ${Math.ceil(S.time)}초`;
  timer.classList.toggle('danger',S.time<=10);
  const pct=Math.min(100,S.order/S.goal*100);
@@ -871,19 +972,21 @@ function renderStats(){
  document.body.classList.toggle('fever',feverOn());
  const rp=rateParts();
  $('rate').innerHTML=`🏭 지금 생산 속도: <b>초당 장난감 ${rp.total.toFixed(1)}개</b>`+
-  (matchedCount()?` <span class="syn">✨ 특기 시너지 +${matchedCount()*5}%</span>`:'')+
+  (matchedCount()?` <span class="syn">✨ 특기 시너지 +${matchedCount()*(S.customer==='detail'?10:5)}%</span>`:'')+
   (lineFull()&&rp.base>0?' <span class="bonus">🎉 네 일터 완성! 순서 보너스 +50%</span>':'')+
+  (S.weather==='sunny'&&rp.base>0?' <span class="syn">☀️ 맑음 +10%</span>':'')+
+  (rp.spurt>1&&rp.base>0?' <span class="bonus">⏱️ 마지막 스퍼트 +25%</span>':'')+
   (feverOn()?' <span class="bonus">🔥 피버 2배 적용 중!</span>':'');
 }
 function stars(b){return b.up?`<div class="stars">${'★'.repeat(Math.min(b.up,8))}</div>`:''}
 function render(){
  renderStats();
  $('stations').innerHTML=ST.map(st=>`<div class="station st-${st.id}"><h3>${st.n}</h3>${S.slots[st.id].map((b,i)=>
-  b?`<div class="slot filled ${b.job===st.id?'matched':''} ${justPlaced===b.uid?'enter':''}" data-st="${st.id}" data-i="${i}" title="누르면 보관함으로 돌아가요"><span class="robot">${b.e}</span><span><b>${b.n}</b>${stars(b)}<span class="${b.job===st.id?'match':'bad'}">${b.job===st.id?'특기 딱 맞아요! ×2':'특기가 달라요 ×0.5'}</span><br><span class="pill ${b.job===st.id?'good':'warn'}">💪 힘 ${b.pow}</span></span></div>`
+  b?`<div class="slot filled ${b.job===st.id?'matched':''} ${justPlaced===b.uid?'enter':''}" data-st="${st.id}" data-i="${i}" title="누르면 보관함으로 돌아가요"><span class="robot">${b.e}</span><span><b>${b.n}</b>${rarityLabel(b)}${stars(b)}<span class="${b.job===st.id?'match':'bad'}">${b.job===st.id?'특기 딱 맞아요! ×2':'특기가 달라요 ×0.5'}</span><br><span class="pill ${b.job===st.id?'good':'warn'}">💪 힘 ${b.pow}</span></span></div>`
    :`<div class="slot empty" data-st="${st.id}" data-i="${i}"><span><span class="plus">＋</span>빈자리<br><small>로봇을 골라 눌러요</small></span></div>`).join('')}</div>`).join('');
- $('bag').innerHTML=S.bag.length?S.bag.map(b=>{const cost=15+b.pow*10;return `<div class="item ${selected===b.uid?'sel':''} ${justBought===b.uid?'enter':''}" data-bag="${b.uid}"><div class="robot">${b.e}</div><b>${b.n}</b>${stars(b)}<span class="pill">특기: ${ST.find(s=>s.id===b.job).n}</span><br><span class="pow">💪 힘 ${b.pow}</span><button class="upBtn" data-up="${b.uid}" ${S.parts<cost?'disabled':''}>⬆️ 강화 🔩${cost}</button></div>`}).join('')
+ $('bag').innerHTML=S.bag.length?S.bag.map(b=>{const cost=15+b.pow*10;return `<div class="item ${b.rarity||''} ${selected===b.uid?'sel':''} ${justBought===b.uid?'enter':''}" data-bag="${b.uid}"><div class="robot">${b.e}</div><b>${b.n}</b>${rarityLabel(b)}${stars(b)}<span class="pill">특기: ${ST.find(s=>s.id===b.job).n}</span><br><span class="pow">💪 힘 ${b.pow}</span><button class="upBtn" data-up="${b.uid}" ${S.parts<cost?'disabled':''}>⬆️ 강화 🔩${cost}</button></div>`}).join('')
   :'<p>보관함이 비었어요. 🔧 조립 탭에서 부품을 써서 로봇을 만들어 보세요.</p>';
- $('shop').innerHTML=S.shop.map((t,i)=>`<div class="item"><div class="robot">${t.e}</div><b>${t.n}</b><br><small>⚙️몸통+🤖머리+🦾팔·다리 조립</small><br><span class="pill">특기: ${ST.find(s=>s.id===t.job).n}</span><br><span class="pow">💪 힘 ${t.pow}</span><br><button data-buy="${i}" ${S.parts<t.cost?'disabled':''}>🔩 ${t.cost} 부품으로 사기</button></div>`).join('');
+ $('shop').innerHTML=S.shop.map((t,i)=>`<div class="item"><div class="robot">${t.e}</div><b>${t.n}</b><br><small>⚙️몸통+🤖머리+🦾팔·다리 조립<br>✨ 가끔 희귀·👑 전설 로봇!</small><br><span class="pill">특기: ${ST.find(s=>s.id===t.job).n}</span><br><span class="pow">💪 힘 ${t.pow}</span><br><button data-buy="${i}" ${S.parts<t.cost?'disabled':''}>🔩 ${t.cost} 부품으로 사기</button></div>`).join('');
  document.querySelectorAll('[data-bag]').forEach(el=>el.onclick=e=>{
   if(e.target.closest('[data-up]'))return;initAudio();
   selected=selected==el.dataset.bag?null:+el.dataset.bag;sfx.select();render();if(selected)switchTab('stationsCard')});
@@ -904,21 +1007,23 @@ function slotClick(st,i,el){initAudio();const cur=S.slots[st][i];
    say(`${bot.n} 특기가 딱 맞아!`)}
   else{toast(`🤖 ${bot.n} 배치 완료 (특기가 달라 생산 0.5배)`);sfx.place();addFever(3)}
   if(lineFull())setTimeout(()=>{toast('🎉 네 일터 완성! 순서 보너스 +50%');confetti(45);addFever(12);renderStats()},350);
-  floatAt(el,bot.job===st?'×2 🎉':'배치!','#8fe89b')}
+  floatAt(el,bot.job===st?'×2 🎉':'배치!','#8fe89b');checkAchievements()}
  render()}
 const ASM_STEPS=['⚙️ 몸통을 조립대에 올렸어요','🤖 머리를 붙였어요','🦾 팔 두 개를 붙였어요','🦿 다리를 붙였어요','💡 전원 ON! 로봇 완성!'];
 function asmClank(step){tone(220+step*70,0,.14,'square',.09,110);noiseBurst(0,.09,.13,900+step*350,2);
  if(step===5)sfx.buy()}
 function startAssembly(bot){assembling=true;const box=$('assembly');
- box.className='show';$('asmTitle').textContent=`🔧 ${bot.n} 조립 중…`;
+ box.className='show';$('asmTitle').textContent=`🔧 ${bot.rarity==='epic'?'👑 전설 ':bot.rarity==='rare'?'✨ 희귀 ':''}${bot.n} 조립 중…`;
  $('asmStep').textContent='부품을 가져오는 중이에요';
  [...$('asmSteps').children].forEach(x=>x.className='');
  asmTimers.forEach(clearTimeout);asmTimers=[];
  ASM_STEPS.forEach((txt,idx)=>{asmTimers.push(setTimeout(()=>{const step=idx+1;
    box.className='show s'+step;$('asmStep').textContent=txt;asmClank(step);
    [...$('asmSteps').children].forEach((x,j)=>x.className=j<step-1?'done':j===step-1?'on':'');
-   if(step===5){$('asmTitle').textContent=`🎉 ${bot.n} 완성!`;confetti(55);
-    speak(`${bot.n} 완성!`);say(`새 친구 ${bot.n} 완성됐어! 보관함에서 골라줘!`);
+   if(step===5){const rareTxt=bot.rarity==='epic'?'👑 전설 로봇':bot.rarity==='rare'?'✨ 희귀 로봇':'로봇';
+    $('asmTitle').textContent=`🎉 ${rareTxt} ${bot.n} 완성!`;confetti(bot.rarity==='epic'?130:bot.rarity==='rare'?85:55);
+    if(bot.rarity!=='common')sfx.rare();
+    speak(`${rareTxt} ${bot.n} 완성!`);say(`새 친구 ${bot.n} 완성됐어! 보관함에서 골라줘!`);
     [...$('asmSteps').children].forEach(x=>x.className='done')}
   },450+idx*620))})}
 function finishAssembly(){asmTimers.forEach(clearTimeout);asmTimers=[];
@@ -927,8 +1032,13 @@ $('asmDoneBtn').onclick=finishAssembly;
 $('asmSkip').onclick=()=>{if(assembling)finishAssembly()};
 function buy(i,el){initAudio();const t=S.shop[i];if(assembling)return;
  if(S.parts<t.cost){sfx.error();toast('🔩 부품이 부족해요. 부품 모으기를 눌러 보세요');return}
- S.parts-=t.cost;const bot={...t,uid:S.uid++,up:0};S.bag.push(bot);justBought=bot.uid;addFever(6);
- toast(`🔧 부품 ${t.cost}개로 ${t.n} 조립 시작!`);floatAt(el,`-${t.cost} 🔩`,'#ff9a8a');
+ S.parts-=t.cost;const roll=Math.random(),rarity=roll<.08?'epic':roll<.30?'rare':'common';
+ const bot={...t,uid:S.uid++,up:0,rarity,pow:t.pow+(rarity==='epic'?2:rarity==='rare'?1:0)};
+ S.bag.push(bot);justBought=bot.uid;addFever(6);
+ if(rarity!=='common'){S.rareBots=(S.rareBots||0)+1;checkAchievements()}
+ toast(rarity==='epic'?`👑 전설 기운이 느껴져요! ${t.n} 조립 시작!`:
+  rarity==='rare'?`✨ 반짝이는 부품이에요! ${t.n} 조립 시작!`:`🔧 부품 ${t.cost}개로 ${t.n} 조립 시작!`);
+ floatAt(el,`-${t.cost} 🔩`,'#ff9a8a');
  rollShop(true);render();startAssembly(bot)}
 function upgrade(uid,el){initAudio();const b=S.bag.find(x=>x.uid===uid);if(!b)return;
  const cost=15+b.pow*10;if(S.parts<cost){sfx.error();toast('🔩 부품이 부족해요');return}
@@ -956,7 +1066,7 @@ function showOrderCinema(mode,opts={}){
  const kindTxt=kind==='golden'?'⭐ 황금 주문':kind==='urgent'?'⏱️ 긴급 주문':'새 주문';
  const seqs={
   arrival:[
-   ['arrive','📋 새 주문 도착!',`손님이 ${kindTxt}을 보냈어요 — 장난감 ${S.goal}개를 만들어 주세요!`,0,'orderBell',950],
+   ['arrive','📋 새 주문 도착!',`${customer().e} ${customer().n} 손님 · ${weather().e} ${weather().n} — 장난감 ${S.goal}개를 만들어 주세요!`,0,'orderBell',950],
    ['make','🔧 제작 시작!','로봇들이 조립·도색·검사·포장을 시작해요!',1,'makePop',900]],
   preview:[
    ['arrive','📋 1. 주문 도착','손님의 주문서가 공장까지 날아와요!',0,'orderBell',850],
@@ -967,8 +1077,8 @@ function showOrderCinema(mode,opts={}){
   delivery:[
    ['pack','📦 포장 완료!',`장난감 ${opts.goal||S.goal}개를 상자에 담아 포장했어요!`,2,'tape',850],
    ['ship','🚚 배송 출발!','트럭이 손님 집으로 달려가요!',3,'truck',1200],
-   ['done','💖 배송 완료!',`손님이 기뻐해요! 부품 +${opts.reward||0}개를 받았어요!`,3,'delivered',1000],
-   ['next','📋 다음 주문 도착!',`새 주문 — 장난감 ${S.goal}개를 만들어 주세요!`,0,'orderBell',950]]
+   ['done','💖 배송 완료!',`${opts.grade?`🏅 ${opts.grade}등급 · 🔥 ${opts.streak}연속 성공! `:''}부품 +${opts.reward||0}개를 받았어요!`,3,'delivered',1000],
+   ['next','📋 다음 주문 도착!',`${customer().e} ${customer().n} 손님 · ${weather().e} ${weather().n} — 장난감 ${S.goal}개를 만들어 주세요!`,0,'orderBell',950]]
  };
  const seq=seqs[mode]||seqs.preview;
  orderCine=true;const box=$('orderCinema');let at=0;
@@ -987,6 +1097,10 @@ function showOrderCinema(mode,opts={}){
 }
 function toyMadeEvent(){
  const toy=$('flowToy');toy.classList.remove('pop');void toy.offsetWidth;toy.classList.add('pop');
+ if(Math.random()<.05&&Date.now()-lastRainbowToy>12000){lastRainbowToy=Date.now();
+  S.order+=2;S.toys+=2;S.score+=30;prevOrderFloor=Math.floor(S.order);
+  toast('🌈 무지개 장난감! 주문 +2 · 점수 +30');sfx.golden();confetti(35);
+  floatAt($('flowSteps'),'🌈 +2','#ffe29a');say('무지개 장난감이 나왔어!')}
  sparkleAt($('flowSteps'),['🧸','✨','📦']);flyToy();
  const now=Date.now();
  if(now-lastToySfx>850){lastToySfx=now;
@@ -994,45 +1108,91 @@ function toyMadeEvent(){
 }
 function nextOrder(win){const kind=orderKindOf(S.level);let cine=null;const doneGoal=S.goal;
  if(win){const mul=kind==='golden'?2:kind==='urgent'?1.5:1;
-  const reward=Math.round((18+S.level*7)*mul);S.parts+=reward;
-  S.score+=Math.round((100+Math.ceil(S.time)*2)*mul);addFever(22);
-  toast(`🎉 주문 완성! 부품 +${reward}`);sfx.fanfare();confetti(100);speak('주문 완성! 잘했어요');
-  say('주문 완성! 공장 최고야!');S.level++;cine={mode:'delivery',reward,goal:doneGoal};
+  const ratio=Math.max(0,Math.min(1,S.time/(S.timeMax||S.time||1)));
+  const grade=ratio>=.42?'S':ratio>=.27?'A':ratio>=.13?'B':'C';
+  const gradeParts={S:30,A:18,B:8,C:0}[grade],gradeScore={S:180,A:100,B:40,C:0}[grade];
+  S.streak=(S.streak||0)+1;S.bestStreak=Math.max(S.bestStreak||0,S.streak);S.lastGrade=grade;
+  const customerMul=S.customer==='big'?1.6:S.customer==='hurry'?1.4:1;
+  const streakMul=1+Math.min(S.streak-1,5)*.1;
+  const reward=Math.round((18+S.level*7)*mul*customerMul*streakMul)+gradeParts;S.parts+=reward;
+  S.score+=Math.round((100+Math.ceil(S.time)*2+gradeScore)*mul*(S.weather==='festival'?1.5:1));addFever(22);
+  if(grade==='S'&&(S.timeStop||0)<3){S.timeStop=(S.timeStop||0)+1;
+   setTimeout(()=>toast('🏅 S등급 보상! ⏸️ 시간 멈춤 +1'),1400)}
+  toast(`🎉 ${grade}등급 주문 완성! 부품 +${reward}${S.streak>=2?` · 🔥 ${S.streak}연속`:''}`);
+  sfx.fanfare();confetti(grade==='S'?150:100);speak(`${grade}등급 주문 완성! 잘했어요`);
+  say('주문 완성! 공장 최고야!');S.level++;cine={mode:'delivery',reward,goal:doneGoal,grade,streak:S.streak};
+  checkAchievements();
   if(S.level===3){ST.forEach(st=>S.slots[st.id].push(null));
    setTimeout(()=>{toast('🔓 모든 일터에 자리가 하나씩 늘었어요!');sfx.unlock()},1600)}
   if(S.level===2||S.level===4)setTimeout(()=>{toast('🔓 새 로봇이 열렸어요! 조립 탭을 확인하세요');sfx.unlock()},1600);
   rollShop(true)}
- else{S.hearts--;combo=0;toast('😢 주문을 놓쳤어요');sfx.fail();speak('주문을 놓쳤어요');
+ else{S.hearts--;combo=0;S.streak=0;S.lastGrade='';toast('😢 주문을 놓쳤어요');sfx.fail();speak('주문을 놓쳤어요');
   say('괜찮아, 다음 주문은 꼭 해내자!');cine={mode:'arrival'};
   if(S.hearts<=0){sfx.gameOver();$('endTitle').textContent='🏭 공장이 문을 닫았어요';
    $('endText').textContent=`점수 ${S.score}점 · 장난감 ${Math.floor(S.toys)}개 · 최고 콤보 ${S.bestCombo||0} · 황금 부품 ${S.goldenCaught||0}개를 잡았어요. 특기 배치와 피버를 노려 보세요!`;
    renderStats();save();$('end').showModal();return}}
- S.order=0;const nk=orderKindOf(S.level);
- S.goal=Math.round((12+S.level*10)*(nk==='golden'?1.25:1));
- S.time=Math.max(40,(80-S.level*4)*(nk==='urgent'?.72:nk==='golden'?1.15:1));
+ S.order=0;rollTraits();const nk=orderKindOf(S.level);
+ S.goal=Math.round((12+S.level*10)*(nk==='golden'?1.25:1)*(S.customer==='big'?1.1:1));
+ S.time=Math.max(40,(80-S.level*4)*(nk==='urgent'?.72:nk==='golden'?1.15:1)*(S.customer==='hurry'?.85:1));
+ S.timeMax=S.time;
  if(nk!=='normal')setTimeout(()=>toast(nk==='golden'?'⭐ 황금 주문! 보상이 2배예요':'⏱️ 긴급 주문! 시간이 짧지만 보상이 커요'),600);
  prevOrderFloor=0;render();
  if(cine)setTimeout(()=>showOrderCinema(cine.mode,cine),250)}
 
 /* 황금 부품 이벤트 */
 function scheduleGolden(){clearTimeout(goldenTimer);
- goldenTimer=setTimeout(showGolden,16000+Math.random()*16000)}
+ const base=S.weather==='rainbow'?9000:16000;
+ goldenTimer=setTimeout(showGolden,base+Math.random()*base)}
 function showGolden(){if(introOpen||assembling||orderCine||$('end').open){scheduleGolden();return}
  const g=$('golden'),stage=$('stage');
  g.style.left=(12+Math.random()*72)+'%';g.style.top=(18+Math.random()*42)+'%';
  g.style.display='block';say('황금 부품이다! 빨리 잡아줘!');
  setTimeout(()=>{if(g.style.display!=='none'){g.style.display='none';scheduleGolden()}},6000)}
 $('golden').onclick=e=>{initAudio();const g=$('golden');g.style.display='none';
- const gain=15+Math.floor(Math.random()*16)+S.level*2;
+ const gain=Math.round((15+Math.floor(Math.random()*16)+S.level*2)*(S.weather==='rainbow'?1.5:1));
  S.parts+=gain;S.goldenCaught=(S.goldenCaught||0)+1;addFever(18);
  toast(`⭐ 황금 부품! 부품 +${gain}`);sfx.golden();confetti(40);
  floatText(`+${gain} 🔩⭐`,e.clientX,e.clientY,'#ffe29a');say('잡았다! 황금 부품!');
- render();scheduleGolden()};
+ checkAchievements();render();scheduleGolden()};
+
+/* 선물 상자 돌발 이벤트 */
+function scheduleGift(){clearTimeout(giftTimer);
+ giftTimer=setTimeout(showGift,26000+Math.random()*24000)}
+function showGift(){if(introOpen||assembling||orderCine||$('end').open){scheduleGift();return}
+ const g=$('giftBox');
+ g.style.left=(8+Math.random()*68)+'%';g.style.top=(22+Math.random()*38)+'%';
+ g.style.display='block';say('선물 상자다! 열어 봐줘!');
+ setTimeout(()=>{if(g.style.display!=='none'){g.style.display='none';scheduleGift()}},7000)}
+$('giftBox').onclick=e=>{initAudio();$('giftBox').style.display='none';
+ S.giftCaught=(S.giftCaught||0)+1;
+ const rewards=[
+  ()=>{const n=25+S.level*4;S.parts+=n;return`🔩 부품 +${n}`},
+  ()=>{addFever(38);return'🔥 피버 게이지 +38%'},
+  ()=>{S.time+=8;return'⏰ 주문 시간 +8초'},
+  ()=>{S.score+=160;return'⭐ 점수 +160'},
+  ()=>{if((S.timeStop||0)<3){S.timeStop=(S.timeStop||0)+1;return'⏸️ 시간 멈춤 +1'}
+      const n=30+S.level*3;S.parts+=n;return`🔩 부품 +${n}`},
+  ()=>{if(S.hearts<5){S.hearts++;return'❤️ 기회 +1'}
+      const n=35+S.level*3;S.parts+=n;return`🔩 부품 +${n}`}];
+ const msg=rewards[Math.floor(Math.random()*rewards.length)]();
+ toast(`🎁 선물 상자! ${msg}`);sfx.gift();confetti(65);
+ floatText(msg,e.clientX,e.clientY,'#ffb3d9');say(`선물이다! ${msg}`);
+ checkAchievements();render();scheduleGift()};
+/* 시간 멈춤 스킬 */
+$('skillBtn').onclick=()=>{initAudio();
+ if(Date.now()<freezeUntil)return;
+ if((S.timeStop||0)<=0){toast('⏸️ 시간 멈춤이 없어요. S등급·선물 상자로 얻어 보세요');sfx.error();return}
+ S.timeStop--;freezeUntil=Date.now()+6000;sfx.timeStop();confetti(35);
+ toast('⏸️ 시간 멈춤! 6초 동안 생산은 계속돼요');speak('시간 멈춤!');say('지금 생산을 밀어붙이자!');
+ renderStats();save()};
 
 /* 0.25초 틱: 부드러운 생산 */
 let tickN=0,wasFever=false;
 setInterval(()=>{if(introOpen||assembling||orderCine||$('end').open||$('help').open)return;tickN++;
- const r=rate()/4;S.toys+=r;S.order+=r;S.time-=.25;
+ const frozen=Date.now()<freezeUntil;
+ if(wasFrozen&&!frozen){toast('▶️ 시간이 다시 흘러요');say('다시 출발!')}
+ wasFrozen=frozen;
+ const r=rate()/4;S.toys+=r;S.order+=r;if(!frozen)S.time-=.25;
  if(Math.floor(S.order)>prevOrderFloor){prevOrderFloor=Math.floor(S.order);
   if(S.order<S.goal)toyMadeEvent()}
  if(wasFever&&!feverOn()){toast('🔥 피버가 끝났어요');say('피버 끝! 다시 모아보자')}
@@ -1041,19 +1201,28 @@ setInterval(()=>{if(introOpen||assembling||orderCine||$('end').open||$('help').o
  else if(S.time<=0)nextOrder(false);
  else{if(S.time<=5&&tickN%4===0&&sound&&audio)sfx.warn();
   if(r>0&&tickN%4===0)flyToy();
-  renderStats();if(tickN%4===0)save()}},250);
+  renderStats();if(tickN%4===0){save();checkAchievements()}}},250);
 
 $('collectBtn').onclick=e=>{initAudio();const now=Date.now();
  combo=now-lastCollect<2600?combo+1:1;lastCollect=now;
  S.bestCombo=Math.max(S.bestCombo||0,combo);
- let gain=5+Math.floor(combo/5);if(combo>0&&combo%10===0){gain+=10;toast(`🔥 ${combo}콤보 보너스! 부품 +10`)}
+ let gain=5+Math.floor(combo/5)+(S.weather==='rain'?3:0);
+ if(combo>0&&combo%10===0){gain+=10;toast(`🔥 ${combo}콤보 보너스! 부품 +10`)}
+ if(combo===15){addFever(20);setTimeout(()=>toast('🔥 15콤보! 피버 게이지 +20%'),500)}
+ if(combo===25){S.time+=5;setTimeout(()=>toast('🔥 25콤보! 주문 시간 +5초'),500)}
+ if(combo===40){gain+=30;setTimeout(()=>toast('🔥 40콤보! 부품 +30'),500)}
+ const spurt=S.time<=10&&S.order<S.goal;if(spurt)gain*=2;
+ const crit=Math.random()<.08;if(crit){gain*=3;S.crits=(S.crits||0)+1;addFever(8)}
  S.parts+=gain;addFever(4+Math.min(combo,8)*.6);
  const c=$('combo');if(combo>=3){c.textContent=`🔥 ${combo} 콤보!`;c.classList.remove('show');
   void c.offsetWidth;c.classList.add('show');
   clearTimeout(c._t);c._t=setTimeout(()=>c.classList.remove('show'),1400)}
  const b=$('collectBtn');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
- floatText(`+${gain} 🔩`,e.clientX||innerWidth/2,e.clientY||innerHeight/2);
- sparkleAt(b,['🔩','⚙️','✨']);sfx.collect(combo);render()};
+ floatText(crit?`💥 크리티컬 +${gain} 🔩`:`+${gain} 🔩`,e.clientX||innerWidth/2,e.clientY||innerHeight/2,
+  crit?'#ffe29a':undefined,crit?'crit':'');
+ sparkleAt(b,crit?['💥','⭐','🔩']:['🔩','⚙️','✨']);
+ if(crit){sfx.crit();confetti(28);say('크리티컬! 부품이 쏟아져!')}else sfx.collect(combo);
+ checkAchievements();render()};
 $('feverBtn').onclick=startFever;
 $('flowBtn').onclick=()=>{initAudio();showOrderCinema('preview')};
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
@@ -1061,9 +1230,10 @@ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
 $('refreshBtn').onclick=()=>{initAudio();if(S.parts<3){toast('🔩 부품이 부족해요');sfx.error();return}
  rollShop(false);sfx.refresh();toast('🔄 다른 로봇들이 왔어요!');render()};
 $('resetBtn').onclick=()=>{if(confirm('처음부터 다시 할까요?')){stopOrderCinema();S=fresh();rollShop(true);prevOrderFloor=0;
- selected=null;combo=0;feverUntil=0;prevStats={};render();toast('🏭 새 공장을 시작해요');say('새 공장, 출발!')}};
-$('againBtn').onclick=()=>{$('end').close();stopOrderCinema();S=fresh();rollShop(true);prevOrderFloor=0;combo=0;feverUntil=0;
- prevStats={};render();toast('🏭 새 공장을 시작해요')};
+ selected=null;combo=0;feverUntil=0;freezeUntil=0;traitCache='';$('giftBox').style.display='none';
+ prevStats={};render();scheduleGift();toast('🏭 새 공장을 시작해요');say('새 공장, 출발!')}};
+$('againBtn').onclick=()=>{$('end').close();stopOrderCinema();S=fresh();rollShop(true);prevOrderFloor=0;combo=0;feverUntil=0;freezeUntil=0;
+ traitCache='';$('giftBox').style.display='none';prevStats={};render();scheduleGift();toast('🏭 새 공장을 시작해요')};
 $('helpBtn').onclick=showIntro;
 $('soundBtn').onclick=()=>{sound=!sound;$('soundBtn').textContent=sound?'🔊 소리':'🔇 소리 꺼짐';
  if(!sound){if('speechSynthesis'in window)speechSynthesis.cancel();clearInterval(bgTimer);bgTimer=null}
@@ -1080,6 +1250,6 @@ let introOpen=true;
 function showIntro(){introOpen=true;$('intro').classList.remove('hide')}
 function hideIntro(){introOpen=false;$('intro').classList.add('hide');firstGesture();say('오늘도 주문을 완성해 보자!');prevOrderFloor=Math.floor(S.order);setTimeout(()=>showOrderCinema('arrival'),200)}
 $('startBtn').onclick=hideIntro;
-load();render();scheduleGolden();showIntro();
+load();render();scheduleGolden();scheduleGift();showIntro();
 localStorage.setItem('robot-factory-seen','1');
 </script></body></html>
