@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- robot-factory-v4-20261231 : 한 화면 플레이(스크롤 없음)·인트로 게임 방법·탭 전환 (저장 키 robot-factory 유지) -->
+<!-- robot-factory-v5-20261231 : 로봇 조립 애니메이션(부품 붙이기·전원 ON)·조립 안내 (저장 키 robot-factory 유지) -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#141a2e">
 <title>작은 로봇 공장 🤖🏭</title>
@@ -347,6 +347,64 @@ footer{display:none}
 .howto b{color:var(--gold2)}
 #startBtn{font-size:20px;padding:16px;border-radius:17px}
 .introCard .note{color:#8d97b5;font-size:13px;font-weight:700;margin:12px 0 0}
+
+/* ===== v5 로봇 조립 애니메이션 ===== */
+#assembly{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;padding:16px;
+ background:radial-gradient(800px 460px at 50% 0%,rgba(255,190,90,.32),transparent 62%),rgba(7,10,20,.86);backdrop-filter:blur(6px)}
+#assembly.show{display:flex}
+.asmCard{width:min(520px,100%);border:1px solid var(--gold);border-radius:26px;padding:20px 22px 18px;text-align:center;
+ background:linear-gradient(180deg,#263156,#121a30);box-shadow:0 34px 90px rgba(0,0,0,.75);animation:dialogIn .35s cubic-bezier(.2,1.5,.4,1)}
+.asmCard h2{margin:0;color:var(--gold2);font-size:26px}
+#asmStep{margin:6px 0 2px;font-weight:1000;font-size:18px;color:#fff;min-height:26px}
+.asmStage{position:relative;height:270px;margin:4px auto 2px;overflow:hidden;border-radius:20px;
+ background:radial-gradient(70% 60% at 50% 42%,rgba(255,226,154,.28),transparent 70%),linear-gradient(180deg,#2b3a63,#1a2442 62%,#4a3823);
+ border:1px solid rgba(232,184,75,.5)}
+.asmStage::after{content:"";position:absolute;left:6%;right:6%;bottom:26px;height:18px;border-radius:8px;
+ background:repeating-linear-gradient(90deg,#6b573f 0 34px,#57452f 34px 68px);box-shadow:0 8px 16px rgba(0,0,0,.5)}
+.asmBot{position:absolute;left:50%;bottom:34px;width:170px;height:220px;transform:translateX(-50%)}
+.asmPart{position:absolute;opacity:0;transition:all .55s cubic-bezier(.2,1.45,.4,1)}
+#assembly.s1 .p-body,#assembly.s2 .p-body,#assembly.s3 .p-body,#assembly.s4 .p-body,#assembly.s5 .p-body{opacity:1;transform:translate(-50%,0) rotate(0)}
+.p-body{left:50%;bottom:42px;width:104px;height:92px;transform:translate(-190px,-30px) rotate(-24deg);border-radius:24px;
+ background:linear-gradient(165deg,#e8563f,#b3271e 58%,#7c1a12);border:3px solid #5d130c;display:flex;align-items:center;justify-content:center;font-size:42px;
+ box-shadow:inset 0 10px 16px rgba(255,255,255,.28),0 14px 22px rgba(0,0,0,.45)}
+#assembly.s2 .p-head,#assembly.s3 .p-head,#assembly.s4 .p-head,#assembly.s5 .p-head{opacity:1;transform:translate(-50%,0) rotate(0)}
+.p-head{left:50%;bottom:128px;width:118px;height:88px;transform:translate(70px,-120px) rotate(18deg);border-radius:28px;
+ background:linear-gradient(160deg,#fdfdfd,#c9d6e2 55%,#93a7ba);border:3px solid #5d7186;box-shadow:0 14px 22px rgba(0,0,0,.4)}
+.p-head .face{position:absolute;inset:14px 13px;border-radius:18px;background:linear-gradient(180deg,#1c2b3d,#0e1826)}
+.p-head .eye{position:absolute;top:20px;width:16px;height:20px;border-radius:50%;background:#33465a;transition:all .3s}
+.p-head .eye.l{left:22px}.p-head .eye.r{right:22px}
+.p-head .mouth{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:30px;height:10px;border-bottom:4px solid #33465a;border-radius:50%}
+#assembly.s5 .p-head .eye{background:radial-gradient(circle at 40% 32%,#fff,#7fe3ff 55%,#1593c9);box-shadow:0 0 14px 4px rgba(90,200,255,.9)}
+#assembly.s5 .p-head .mouth{border-color:#7fe3ff}
+#assembly.s3 .p-armL,#assembly.s4 .p-armL,#assembly.s5 .p-armL{opacity:1;transform:rotate(14deg)}
+#assembly.s3 .p-armR,#assembly.s4 .p-armR,#assembly.s5 .p-armR{opacity:1;transform:rotate(-14deg)}
+.p-armL,.p-armR{bottom:74px;width:24px;height:78px;border-radius:12px;background:linear-gradient(180deg,#d7e2ec,#93a7ba);border:2px solid #5d7186;transform-origin:top center}
+.p-armL{left:6px;transform:translate(-110px,-70px) rotate(-70deg)}
+.p-armR{right:6px;transform:translate(110px,-70px) rotate(70deg)}
+#assembly.s4 .p-legL,#assembly.s5 .p-legL,#assembly.s4 .p-legR,#assembly.s5 .p-legR{opacity:1;transform:translateY(0)}
+.p-legL,.p-legR{bottom:0;width:30px;height:46px;border-radius:0 0 10px 10px;background:linear-gradient(180deg,#5d7186,#33465a);transform:translateY(70px)}
+.p-legL{left:42px}.p-legR{right:42px}
+#assembly.s5 .p-ant{opacity:1;transform:translateX(-50%) scale(1)}
+.p-ant{left:50%;bottom:214px;width:6px;height:30px;background:#8a97a8;transform:translateX(-50%) translateY(-60px) scale(.4)}
+.p-ant::before{content:"";position:absolute;left:50%;top:-16px;transform:translateX(-50%);width:18px;height:18px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#fff6c9,#ffb300 60%,#c66a00);box-shadow:0 0 20px 6px rgba(255,190,60,.9)}
+.asmBolt{position:absolute;font-size:26px;opacity:0;pointer-events:none}
+#assembly.s1 .b1,#assembly.s2 .b2,#assembly.s3 .b3,#assembly.s4 .b4,#assembly.s5 .b5{animation:boltFly .6s ease-out}
+.b1{left:16%;top:44%}.b2{right:15%;top:20%}.b3{left:12%;top:34%}.b4{right:14%;bottom:22%}.b5{left:46%;top:6%}
+@keyframes boltFly{0%{opacity:0;transform:scale(.4) rotate(0)}35%{opacity:1}100%{opacity:0;transform:scale(1.5) rotate(160deg) translateY(-18px)}}
+#assembly.s5 .asmBot{animation:asmDone .8s ease}
+@keyframes asmDone{35%{transform:translateX(-50%) translateY(-16px) scale(1.05)}70%{transform:translateX(-50%) translateY(0) scale(1.02)}}
+.asmSteps{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0 12px}
+.asmSteps span{font-size:13px;font-weight:900;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.1);color:var(--ink2);border:1px solid rgba(255,255,255,.2)}
+.asmSteps span.on{background:linear-gradient(180deg,#e8a13c,#c96a12);color:#fff;border-color:var(--gold)}
+.asmSteps span.done{background:rgba(105,210,124,.3);color:#b9f4c2}
+#asmDoneBtn{display:none;width:100%;font-size:18px;padding:14px;border-radius:16px}
+#assembly.s5 #asmDoneBtn{display:block}
+#asmSkip{margin-top:8px}
+.asmDemo{font-size:22px;font-weight:1000;background:rgba(232,184,75,.12);border:1px dashed rgba(232,184,75,.6);
+ border-radius:14px;padding:9px 10px;margin:0 0 12px;color:var(--gold2)}
+@media(max-width:520px){.asmStage{height:240px}.asmBot{transform:translateX(-50%) scale(.88);transform-origin:bottom center}
+ @keyframes asmDone{35%{transform:translateX(-50%) translateY(-14px) scale(.93)}70%{transform:translateX(-50%) scale(.9)}}}
 </style></head><body>
 <header>
   <span class="logo">🤖</span><h1>작은 로봇 공장</h1>
@@ -419,7 +477,7 @@ footer{display:none}
 <nav class="tabs" aria-label="게임 메뉴">
   <button data-tab="stationsCard" class="on">🏭 일터</button>
   <button data-tab="bagCard">🎒 보관함</button>
-  <button data-tab="shopCard">🛒 상점</button>
+  <button data-tab="shopCard">🔧 조립</button>
 </nav>
 <section class="card" id="stationsCard"><h2>🏭 일터 — 로봇을 골라 빈자리를 누르세요</h2>
   <div class="stations" id="stations"></div>
@@ -429,19 +487,20 @@ footer{display:none}
 <section class="card" id="bagCard"><h2>🎒 내 로봇 보관함</h2><div class="bag" id="bag"></div>
   <p class="tip">⬆️ 보관함 로봇은 부품으로 <b>강화</b>할 수 있어요. 강화할수록 힘 +1, 별이 늘어납니다.</p></section>
 
-<section class="card" id="shopCard"><h2>🛒 새 로봇 고르기</h2><div class="shop" id="shop"></div>
+<section class="card" id="shopCard"><h2>🔧 새 로봇 조립하기 — 부품을 쓰면 몸통·머리·팔·다리가 붙어 완성돼요</h2><div class="shop" id="shop"></div>
   <p><button class="ghost" id="refreshBtn">🔄 다른 로봇 보기 (부품 3)</button>
      <button class="ghost" id="resetBtn">↺ 처음부터</button></p></section>
 </main>
-<footer>🤖 작은 로봇 공장 v4 · 황금 부품 ⭐이 나타나면 빨리 잡으세요 · 진행 상황은 이 기기에 자동 저장돼요 💾</footer>
+<footer>🤖 작은 로봇 공장 v5 · 황금 부품 ⭐이 나타나면 빨리 잡으세요 · 진행 상황은 이 기기에 자동 저장돼요 💾</footer>
 <div id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
   <div class="introCard">
     <div class="bigBot">🤖🏭</div>
     <h2 id="introTitle">작은 로봇 공장</h2>
     <p class="sub">부품을 모아 로봇을 만들고, 알맞은 일터에 놓아 주문을 완성하세요!</p>
+    <p class="asmDemo">🔩 부품 + ⚙️ 몸통 + 🤖 머리 + 🦾 팔·다리 = 🎉 로봇 완성!</p>
     <ol class="howto">
       <li><span class="no">1</span><span>📦 <b>부품 모으기</b>를 눌러 부품을 모으세요. 연달아 누르면 콤보 보너스!</span></li>
-      <li><span class="no">2</span><span>🛒 <b>상점</b>에서 부품으로 로봇을 사세요.</span></li>
+      <li><span class="no">2</span><span>🔧 <b>조립</b> 탭에서 부품을 쓰면 <b>몸통 → 머리 → 팔 → 다리</b>가 하나씩 붙어 로봇이 완성돼요.</span></li>
       <li><span class="no">3</span><span>🎒 <b>보관함</b>에서 로봇을 고르면 일터로 바로 가요. <b>빈자리</b>를 눌러 배치하세요.</span></li>
       <li><span class="no">4</span><span>💡 로봇 <b>특기와 일터가 맞으면 생산 2배!</b> 네 일터가 모두 차면 +50% 보너스예요.</span></li>
       <li><span class="no">5</span><span>⏰ 시간 안에 주문을 완성하세요. 🔥 피버가 차면 <b>피버 부스트</b>로 생산 2배! 세 번 놓치면 게임 오버예요.</span></li>
@@ -450,6 +509,25 @@ footer{display:none}
     <p class="note">스크롤 없이 한 화면에서 플레이해요 · 진행 상황은 자동 저장돼요</p>
   </div>
 </div>
+<div id="assembly" role="dialog" aria-modal="true" aria-labelledby="asmTitle">
+ <div class="asmCard">
+  <h2 id="asmTitle">🔧 로봇 조립 중…</h2>
+  <p id="asmStep">부품을 가져오는 중이에요</p>
+  <div class="asmStage" aria-hidden="true">
+   <div class="asmBot">
+    <div class="asmPart p-ant"></div>
+    <div class="asmPart p-head"><div class="face"><span class="eye l"></span><span class="eye r"></span><span class="mouth"></span></div></div>
+    <div class="asmPart p-armL"></div><div class="asmPart p-armR"></div>
+    <div class="asmPart p-body">⚙️</div>
+    <div class="asmPart p-legL"></div><div class="asmPart p-legR"></div>
+   </div>
+   <span class="asmBolt b1">🔩</span><span class="asmBolt b2">🔩</span><span class="asmBolt b3">✨</span><span class="asmBolt b4">🔩</span><span class="asmBolt b5">⭐</span>
+  </div>
+  <div class="asmSteps" id="asmSteps"><span>1 몸통</span><span>2 머리</span><span>3 팔</span><span>4 다리</span><span>5 전원 ON</span></div>
+  <button id="asmDoneBtn">🎉 완성! 보관함에서 골라 배치하기</button>
+  <button class="ghost" id="asmSkip">건너뛰기 ⏩</button>
+ </div>
+</div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="fx" aria-hidden="true"></div>
 
@@ -457,7 +535,7 @@ footer{display:none}
 <p><b>목표:</b> 시간 안에 주문만큼 장난감을 만드세요. 세 번 놓치면 공장이 문을 닫습니다.</p>
 <ol>
 <li>📦 부품 모으기를 연달아 누르면 <b>콤보</b>가 쌓이고 피버 게이지가 찹니다.</li>
-<li>부품으로 로봇을 사서, 보관함에서 고른 뒤 일터 빈자리를 누르세요.</li>
+<li>🔧 조립 탭에서 부품을 쓰면 몸통·머리·팔·다리가 붙는 <b>조립 장면</b>이 나와요. 완성되면 보관함에서 골라 일터 빈자리를 누르세요.</li>
 <li>특기와 일터가 맞으면 <b>2배</b>, 일치 로봇마다 시너지 <b>+5%</b>, 네 일터 완성 시 <b>+50%</b>.</li>
 <li>🔥 피버 게이지가 가득 차면 <b>피버 부스트</b> — 12초 동안 생산 2배!</li>
 <li>⭐ 무대에 <b>황금 부품</b>이 나타나면 사라지기 전에 잡으세요.</li>
@@ -478,7 +556,7 @@ const TYPES=[
  {n:'대장로봇',e:'👑',job:'build',pow:4,cost:65,lv:4},{n:'예술가',e:'🖌️',job:'paint',pow:4,cost:65,lv:4}];
 const CHAPTERS=['백성의 장난감, 첫 주문','큰 공장의 방해','새 부품, 새 일터','마을 축제의 큰 주문','금맥 같은 황금 주문','로봇들과 지키는 공장'];
 let S,selected=null,sound=true,prevStats={},justPlaced=null,justBought=null;
-let combo=0,lastCollect=0,feverUntil=0,goldenTimer=null,paused=false;
+let combo=0,lastCollect=0,feverUntil=0,goldenTimer=null,paused=false,assembling=false,asmTimers=[];
 
 /* 먼지 입자 */
 (()=>{let h='';for(let i=0;i<26;i++)h+=`<i style="left:${Math.random()*100}%;bottom:${8+Math.random()*46}%;animation-duration:${5+Math.random()*7}s;animation-delay:${Math.random()*6}s"></i>`;
@@ -659,8 +737,8 @@ function render(){
   b?`<div class="slot filled ${b.job===st.id?'matched':''} ${justPlaced===b.uid?'enter':''}" data-st="${st.id}" data-i="${i}" title="누르면 보관함으로 돌아가요"><span class="robot">${b.e}</span><span><b>${b.n}</b>${stars(b)}<span class="${b.job===st.id?'match':'bad'}">${b.job===st.id?'특기 딱 맞아요! ×2':'특기가 달라요 ×0.5'}</span><br><span class="pill ${b.job===st.id?'good':'warn'}">💪 힘 ${b.pow}</span></span></div>`
    :`<div class="slot empty" data-st="${st.id}" data-i="${i}"><span><span class="plus">＋</span>빈자리<br><small>로봇을 골라 눌러요</small></span></div>`).join('')}</div>`).join('');
  $('bag').innerHTML=S.bag.length?S.bag.map(b=>{const cost=15+b.pow*10;return `<div class="item ${selected===b.uid?'sel':''} ${justBought===b.uid?'enter':''}" data-bag="${b.uid}"><div class="robot">${b.e}</div><b>${b.n}</b>${stars(b)}<span class="pill">특기: ${ST.find(s=>s.id===b.job).n}</span><br><span class="pow">💪 힘 ${b.pow}</span><button class="upBtn" data-up="${b.uid}" ${S.parts<cost?'disabled':''}>⬆️ 강화 🔩${cost}</button></div>`}).join('')
-  :'<p>보관함이 비었어요. 아래에서 로봇을 사세요. 🛒</p>';
- $('shop').innerHTML=S.shop.map((t,i)=>`<div class="item"><div class="robot">${t.e}</div><b>${t.n}</b><br><span class="pill">특기: ${ST.find(s=>s.id===t.job).n}</span><br><span class="pow">💪 힘 ${t.pow}</span><br><button data-buy="${i}" ${S.parts<t.cost?'disabled':''}>🔩 ${t.cost} 부품으로 사기</button></div>`).join('');
+  :'<p>보관함이 비었어요. 🔧 조립 탭에서 부품을 써서 로봇을 만들어 보세요.</p>';
+ $('shop').innerHTML=S.shop.map((t,i)=>`<div class="item"><div class="robot">${t.e}</div><b>${t.n}</b><br><small>⚙️몸통+🤖머리+🦾팔·다리 조립</small><br><span class="pill">특기: ${ST.find(s=>s.id===t.job).n}</span><br><span class="pow">💪 힘 ${t.pow}</span><br><button data-buy="${i}" ${S.parts<t.cost?'disabled':''}>🔩 ${t.cost} 부품으로 사기</button></div>`).join('');
  document.querySelectorAll('[data-bag]').forEach(el=>el.onclick=e=>{
   if(e.target.closest('[data-up]'))return;initAudio();
   selected=selected==el.dataset.bag?null:+el.dataset.bag;sfx.select();render();if(selected)switchTab('stationsCard')});
@@ -674,7 +752,7 @@ function render(){
 function slotClick(st,i,el){initAudio();const cur=S.slots[st][i];
  if(cur){S.bag.push(cur);S.slots[st][i]=null;toast(`🎒 ${cur.n} 보관함으로 돌아왔어요`);sfx.remove()}
  else{const idx=S.bag.findIndex(b=>b.uid===selected);
-  if(idx<0){toast('👆 먼저 보관함에서 로봇을 고르세요');sfx.error();say('보관함에서 로봇을 먼저 골라줘!');
+  if(idx<0){toast('👆 먼저 보관함에서 로봇을 고르세요');sfx.error();say('보관함에서 로봇을 먼저 골라줘! 없으면 조립 탭에서 만들어줘!');
    el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');switchTab('bagCard');return}
   const bot=S.bag.splice(idx,1)[0];S.slots[st][i]=bot;selected=null;justPlaced=bot.uid;
   if(bot.job===st){toast(`🎉 ${bot.n}, 특기 딱 맞아요! 생산 2배`);sfx.placeMatch();sparkleAt(el);addFever(9);
@@ -683,11 +761,30 @@ function slotClick(st,i,el){initAudio();const cur=S.slots[st][i];
   if(lineFull())setTimeout(()=>{toast('🎉 네 일터 완성! 순서 보너스 +50%');confetti(45);addFever(12);renderStats()},350);
   floatAt(el,bot.job===st?'×2 🎉':'배치!','#8fe89b')}
  render()}
-function buy(i,el){initAudio();const t=S.shop[i];if(S.parts<t.cost){sfx.error();return}
+const ASM_STEPS=['⚙️ 몸통을 조립대에 올렸어요','🤖 머리를 붙였어요','🦾 팔 두 개를 붙였어요','🦿 다리를 붙였어요','💡 전원 ON! 로봇 완성!'];
+function asmClank(step){tone(220+step*70,0,.14,'square',.09,110);noiseBurst(0,.09,.13,900+step*350,2);
+ if(step===5)sfx.buy()}
+function startAssembly(bot){assembling=true;const box=$('assembly');
+ box.className='show';$('asmTitle').textContent=`🔧 ${bot.n} 조립 중…`;
+ $('asmStep').textContent='부품을 가져오는 중이에요';
+ [...$('asmSteps').children].forEach(x=>x.className='');
+ asmTimers.forEach(clearTimeout);asmTimers=[];
+ ASM_STEPS.forEach((txt,idx)=>{asmTimers.push(setTimeout(()=>{const step=idx+1;
+   box.className='show s'+step;$('asmStep').textContent=txt;asmClank(step);
+   [...$('asmSteps').children].forEach((x,j)=>x.className=j<step-1?'done':j===step-1?'on':'');
+   if(step===5){$('asmTitle').textContent=`🎉 ${bot.n} 완성!`;confetti(55);
+    speak(`${bot.n} 완성!`);say(`새 친구 ${bot.n} 완성됐어! 보관함에서 골라줘!`);
+    [...$('asmSteps').children].forEach(x=>x.className='done')}
+  },450+idx*620))})}
+function finishAssembly(){asmTimers.forEach(clearTimeout);asmTimers=[];
+ assembling=false;$('assembly').className='';switchTab('bagCard');render()}
+$('asmDoneBtn').onclick=finishAssembly;
+$('asmSkip').onclick=()=>{if(assembling)finishAssembly()};
+function buy(i,el){initAudio();const t=S.shop[i];if(assembling)return;
+ if(S.parts<t.cost){sfx.error();toast('🔩 부품이 부족해요. 부품 모으기를 눌러 보세요');return}
  S.parts-=t.cost;const bot={...t,uid:S.uid++,up:0};S.bag.push(bot);justBought=bot.uid;addFever(6);
- toast(`🎉 ${t.n}을(를) 모았어요! 보관함에서 골라 배치하세요`);sfx.buy();speak(`${t.n}을 모았어요`);
- say(`새 친구 ${t.n} 왔어!`);sparkleAt(el,['🔩','✨','🎉']);floatAt(el,`-${t.cost} 🔩`,'#ff9a8a');
- rollShop(true);render();switchTab('bagCard')}
+ toast(`🔧 부품 ${t.cost}개로 ${t.n} 조립 시작!`);floatAt(el,`-${t.cost} 🔩`,'#ff9a8a');
+ rollShop(true);render();startAssembly(bot)}
 function upgrade(uid,el){initAudio();const b=S.bag.find(x=>x.uid===uid);if(!b)return;
  const cost=15+b.pow*10;if(S.parts<cost){sfx.error();toast('🔩 부품이 부족해요');return}
  S.parts-=cost;b.pow++;b.up=(b.up||0)+1;addFever(5);
@@ -707,7 +804,7 @@ function nextOrder(win){const kind=orderKindOf(S.level);
   say('주문 완성! 공장 최고야!');S.level++;
   if(S.level===3){ST.forEach(st=>S.slots[st.id].push(null));
    setTimeout(()=>{toast('🔓 모든 일터에 자리가 하나씩 늘었어요!');sfx.unlock()},1600)}
-  if(S.level===2||S.level===4)setTimeout(()=>{toast('🔓 새 로봇이 열렸어요! 상점을 확인하세요');sfx.unlock()},1600);
+  if(S.level===2||S.level===4)setTimeout(()=>{toast('🔓 새 로봇이 열렸어요! 조립 탭을 확인하세요');sfx.unlock()},1600);
   rollShop(true)}
  else{S.hearts--;combo=0;toast('😢 주문을 놓쳤어요');sfx.fail();speak('주문을 놓쳤어요');
   say('괜찮아, 다음 주문은 꼭 해내자!');
@@ -723,7 +820,7 @@ function nextOrder(win){const kind=orderKindOf(S.level);
 /* 황금 부품 이벤트 */
 function scheduleGolden(){clearTimeout(goldenTimer);
  goldenTimer=setTimeout(showGolden,16000+Math.random()*16000)}
-function showGolden(){if(introOpen||$('end').open){scheduleGolden();return}
+function showGolden(){if(introOpen||assembling||$('end').open){scheduleGolden();return}
  const g=$('golden'),stage=$('stage');
  g.style.left=(12+Math.random()*72)+'%';g.style.top=(18+Math.random()*42)+'%';
  g.style.display='block';say('황금 부품이다! 빨리 잡아줘!');
@@ -737,7 +834,7 @@ $('golden').onclick=e=>{initAudio();const g=$('golden');g.style.display='none';
 
 /* 0.25초 틱: 부드러운 생산 */
 let tickN=0,wasFever=false;
-setInterval(()=>{if(introOpen||$('end').open||$('help').open)return;tickN++;
+setInterval(()=>{if(introOpen||assembling||$('end').open||$('help').open)return;tickN++;
  const r=rate()/4;S.toys+=r;S.order+=r;S.time-=.25;
  if(wasFever&&!feverOn()){toast('🔥 피버가 끝났어요');say('피버 끝! 다시 모아보자')}
  wasFever=feverOn();
