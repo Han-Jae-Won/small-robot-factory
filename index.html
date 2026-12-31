@@ -1,56 +1,234 @@
 <!doctype html>
+<!-- robot-factory-v2-20261231 : 디자인·음향 새단장 (게임 규칙·저장 키 robot-factory 유지) -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>작은 로봇 공장</title>
+<meta name="theme-color" content="#ff8a3d">
+<title>작은 로봇 공장 🤖🏭</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;background:linear-gradient(#fff7e6,#ffe3ec);color:#263238}
-header{position:sticky;top:0;background:#fffdf7ee;backdrop-filter:blur(6px);padding:10px 14px;display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:3px solid #ffb74d;z-index:5}
-h1{font-size:22px;margin:0}button{font:inherit;border:0;border-radius:14px;padding:10px 14px;background:#ff9800;color:#fff;font-weight:800;cursor:pointer;box-shadow:0 3px 0 #e65100}button:active{transform:translateY(2px);box-shadow:none}button:disabled{opacity:.45}
-.ghost{background:#fff;color:#37474f;box-shadow:inset 0 0 0 2px #cfd8dc}
-main{max-width:980px;margin:auto;padding:14px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat{background:#fff;border-radius:16px;padding:10px;text-align:center;box-shadow:0 2px 8px #0001}.stat b{font-size:20px;display:block}
-.card{background:#fff;border-radius:20px;padding:14px;margin:12px 0;box-shadow:0 4px 14px #0001}
-.order{display:flex;justify-content:space-between;gap:10px;align-items:center}.bar{height:12px;background:#eceff1;border-radius:99px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#66bb6a,#ffee58);transition:width .3s}
-.stations{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.station{border:3px dashed #ffcc80;border-radius:18px;padding:10px;background:#fff8e1}.station h3{margin:2px 0 8px}
-.slot{min-height:74px;background:#fff;border-radius:14px;margin:6px 0;padding:8px;display:flex;align-items:center;gap:8px;cursor:pointer;border:2px solid #ffe0b2}.slot.sel{outline:3px solid #42a5f5}.empty{color:#90a4ae}
-.robot{font-size:38px;line-height:1;filter:drop-shadow(0 3px 2px #0003)}.match{color:#2e7d32;font-weight:900}.bad{color:#c62828;font-weight:800}
-.shop,.bag{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.item{border:2px solid #e0e0e0;border-radius:16px;padding:10px;text-align:center;background:#fff}.item.sel{outline:3px solid #42a5f5;background:#e3f2fd}
-.big{width:100%;font-size:18px;padding:14px}
-#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:#263238;color:#fff;padding:12px 18px;border-radius:99px;transition:.3s;z-index:9;font-weight:800}#toast.show{transform:translateX(-50%)}
-dialog{border:0;border-radius:22px;max-width:min(92vw,560px);padding:22px;line-height:1.65}dialog::backdrop{background:#0008}
-.pop{animation:pop .35s}@keyframes pop{50%{transform:scale(1.12) rotate(-3deg)}}
-@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}h1{font-size:19px}}
+*{box-sizing:border-box}
+:root{
+  --ink:#263238;--orange:#ff8a3d;--orange2:#ff5e7a;--amber:#ffb300;
+  --blue:#42a5f5;--green:#43a047;--purple:#7e57c2;--pink:#ec407a;
+  --card:rgba(255,255,255,.92);--shadow:0 10px 28px rgba(90,45,0,.14),0 2px 6px rgba(90,45,0,.10);
+}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;color:var(--ink);min-height:100vh;
+  background:
+    radial-gradient(900px 480px at 85% -80px,rgba(255,213,79,.55),transparent 60%),
+    radial-gradient(760px 460px at -120px 220px,rgba(244,143,177,.45),transparent 60%),
+    radial-gradient(700px 520px at 110% 760px,rgba(129,212,250,.40),transparent 60%),
+    linear-gradient(180deg,#fff3d6 0%,#ffe3ec 46%,#e3f2fd 100%);
+  background-attachment:fixed;overflow-x:hidden}
+/* 점무늬 공장 벽 패턴 */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(255,138,61,.16) 2px,transparent 2.6px),radial-gradient(rgba(66,165,245,.13) 2px,transparent 2.6px);
+  background-size:34px 34px,34px 34px;background-position:0 0,17px 17px}
+/* 돌아가는 배경 톱니 */
+.gears{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.gears span{position:absolute;opacity:.13;animation:spin 26s linear infinite;filter:drop-shadow(0 4px 6px rgba(0,0,0,.15))}
+.gears span:nth-child(1){font-size:150px;left:-46px;top:90px}
+.gears span:nth-child(2){font-size:96px;right:-24px;top:300px;animation-direction:reverse;animation-duration:19s}
+.gears span:nth-child(3){font-size:70px;left:6%;bottom:40px;animation-duration:15s}
+.gears span:nth-child(4){font-size:120px;right:8%;bottom:-40px;animation-direction:reverse;animation-duration:32s}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+header{position:sticky;top:0;z-index:20;padding:10px 14px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  background:linear-gradient(90deg,rgba(255,248,225,.92),rgba(255,236,240,.92));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:4px solid transparent;border-image:repeating-linear-gradient(45deg,var(--amber) 0 16px,#37474f 16px 32px) 4;
+  box-shadow:0 6px 20px rgba(90,45,0,.12)}
+h1{font-size:24px;margin:0;letter-spacing:-.5px;display:flex;align-items:center;gap:8px}
+h1 .logo{display:inline-block;font-size:32px;animation:bob 1.8s ease-in-out infinite;filter:drop-shadow(0 4px 3px rgba(0,0,0,.25))}
+h1 .name{background:linear-gradient(90deg,#e65100,#d81b60 55%,#1565c0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge{font-size:11px;font-weight:900;color:#fff;background:linear-gradient(90deg,var(--orange),var(--orange2));padding:3px 9px;border-radius:99px;box-shadow:0 3px 8px rgba(255,94,122,.45);animation:badgePulse 2.4s ease-in-out infinite}
+@keyframes badgePulse{50%{transform:scale(1.08) rotate(-2deg)}}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-4deg)}}
+
+button{font:inherit;border:0;border-radius:14px;padding:10px 16px;font-weight:900;cursor:pointer;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#ffb74d,#ff8a3d 55%,#f26d1d);
+  box-shadow:0 5px 0 #c44e00,0 10px 18px rgba(242,109,29,.35),inset 0 1px 0 rgba(255,255,255,.65);
+  transition:transform .12s,box-shadow .12s,filter .12s}
+button::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-120%);transition:transform .5s}
+button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 7px 0 #c44e00,0 14px 22px rgba(242,109,29,.4),inset 0 1px 0 rgba(255,255,255,.65)}
+button:hover:not(:disabled)::after{transform:translateX(120%)}
+button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #c44e00,0 4px 8px rgba(242,109,29,.3)}
+button:disabled{opacity:.45;filter:grayscale(.7);cursor:not-allowed}
+button:focus-visible,.slot:focus-visible,.item:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ghost{background:linear-gradient(180deg,#fff,#eceff1);color:#37474f;box-shadow:0 4px 0 #b0bec5,0 8px 14px rgba(55,71,79,.15),inset 0 0 0 2px #cfd8dc}
+.ghost:hover:not(:disabled){box-shadow:0 6px 0 #b0bec5,0 12px 18px rgba(55,71,79,.18),inset 0 0 0 2px #b0bec5}
+.ghost:active:not(:disabled){box-shadow:0 1px 0 #b0bec5}
+.big{width:100%;font-size:19px;padding:16px;border-radius:18px}
+
+main{position:relative;z-index:1;max-width:980px;margin:auto;padding:14px 14px 40px}
+.intro{text-align:center;font-size:17px;font-weight:700;margin:8px 0 12px;text-shadow:0 1px 0 #fff}
+.intro b{color:#d81b60}
+
+/* 컨베이어 벨트 */
+.beltWrap{border-radius:20px;overflow:hidden;box-shadow:var(--shadow);margin:0 0 14px;border:3px solid #37474f;background:linear-gradient(180deg,#fff8e1,#ffe0b2)}
+.beltTop{display:flex;justify-content:space-between;align-items:center;padding:6px 14px;font-weight:900;font-size:13px;color:#5d4037}
+.beltTop .smoke{display:inline-block;animation:smoke 2.2s ease-in-out infinite}
+@keyframes smoke{50%{transform:translateY(-4px) scale(1.15);opacity:.6}}
+.belt{position:relative;height:58px;background:
+    repeating-linear-gradient(90deg,#455a64 0 34px,#546e7a 34px 68px);
+  background-size:68px 100%;animation:beltMove 1.1s linear infinite;
+  border-top:5px solid #263238;border-bottom:5px solid #263238}
+@keyframes beltMove{to{background-position-x:-68px}}
+.belt .toys{position:absolute;inset:0;display:flex;align-items:center;gap:44px;padding-left:10px;width:max-content;animation:toysMove 14s linear infinite}
+.belt .toys span{font-size:36px;filter:drop-shadow(0 5px 3px rgba(0,0,0,.35));animation:bob 1.2s ease-in-out infinite}
+.belt .toys span:nth-child(2n){animation-delay:.3s}.belt .toys span:nth-child(3n){animation-delay:.6s}
+@keyframes toysMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.belt::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:10px;
+  background:radial-gradient(circle at 12px 5px,#cfd8dc 5px,#78909c 6px,transparent 7px);background-size:68px 10px;animation:beltMove 1.1s linear infinite}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:var(--card);border-radius:18px;padding:12px 6px;text-align:center;box-shadow:var(--shadow);border-top:6px solid var(--amber);font-weight:800;font-size:14px;transition:transform .15s}
+.stat:hover{transform:translateY(-3px) rotate(-.5deg)}
+.stat:nth-child(1){border-top-color:#ff8a3d}.stat:nth-child(2){border-top-color:#ec407a}
+.stat:nth-child(3){border-top-color:#fdd835}.stat:nth-child(4){border-top-color:#ef5350}
+.stat .ic{display:inline-block;font-size:22px;animation:bob 2.2s ease-in-out infinite}
+.stat b{font-size:23px;display:block;margin-top:2px}
+.stat b.tick{animation:tickPop .45s ease}
+@keyframes tickPop{40%{transform:scale(1.35);color:#d81b60}}
+
+.card{background:var(--card);border-radius:24px;padding:18px;margin:14px 0;box-shadow:var(--shadow);border:2px solid rgba(255,255,255,.9);position:relative}
+.card h2{margin:0 0 12px;font-size:20px}
+.orderCard{background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(255,243,224,.96) 55%,rgba(252,228,236,.96));border:3px solid #ffcc80;overflow:hidden}
+.orderCard::before{content:"🏭";position:absolute;right:6px;top:-14px;font-size:92px;opacity:.10;transform:rotate(6deg);pointer-events:none}
+.order{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;position:relative}
+#orderTitle{font-size:20px}
+#orderText{color:#546e7a;font-weight:700;margin-top:3px}
+#timer{font-size:20px;background:linear-gradient(180deg,#37474f,#263238);color:#ffe082;padding:7px 14px;border-radius:99px;box-shadow:0 5px 12px rgba(38,50,56,.35),inset 0 1px 0 rgba(255,255,255,.3);white-space:nowrap;font-variant-numeric:tabular-nums}
+#timer.danger{background:linear-gradient(180deg,#e53935,#b71c1c);color:#fff;animation:dangerPulse .55s ease-in-out infinite}
+@keyframes dangerPulse{50%{transform:scale(1.12)}}
+.bar{height:22px;background:#eceff1;border-radius:99px;overflow:hidden;margin-top:12px;box-shadow:inset 0 3px 7px rgba(0,0,0,.22);position:relative;border:2px solid #cfd8dc}
+.bar i{display:block;height:100%;width:0;border-radius:99px;transition:width .7s cubic-bezier(.22,1,.36,1);
+  background:repeating-linear-gradient(45deg,#66bb6a 0 18px,#43a047 18px 36px),linear-gradient(90deg,#66bb6a,#ffee58);
+  background-blend-mode:overlay;animation:barStripes .8s linear infinite;box-shadow:inset 0 2px 3px rgba(255,255,255,.7),0 0 14px rgba(102,187,106,.8)}
+@keyframes barStripes{to{background-position:51px 0,0 0}}
+.bar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#263238;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+#rate{font-weight:800;background:#e8f5e9;border:2px dashed #81c784;border-radius:14px;padding:9px 12px}
+#rate .bonus{color:#d81b60}
+#collectBtn{background:linear-gradient(180deg,#ffd54f,#ff9800 55%,#ef6c00);box-shadow:0 6px 0 #bf360c,0 14px 24px rgba(239,108,0,.4),inset 0 1px 0 rgba(255,255,255,.7);animation:collectGlow 2s ease-in-out infinite}
+@keyframes collectGlow{50%{filter:brightness(1.09)}}
+
+.stations{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}
+.station{border-radius:20px;padding:12px;border:3px solid;box-shadow:0 8px 18px rgba(0,0,0,.10);position:relative;overflow:hidden}
+.station::before{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;opacity:.55;
+  background:repeating-linear-gradient(45deg,#37474f 0 12px,#fdd835 12px 24px)}
+.station h3{margin:0 0 10px;font-size:18px;display:flex;align-items:center;gap:6px}
+.st-build{background:linear-gradient(180deg,#fff3e0,#ffe0b2);border-color:#ff9800}
+.st-paint{background:linear-gradient(180deg,#fce4ec,#f8bbd0);border-color:#ec407a}
+.st-check{background:linear-gradient(180deg,#e3f2fd,#bbdefb);border-color:#42a5f5}
+.st-pack{background:linear-gradient(180deg,#e8f5e9,#c8e6c9);border-color:#66bb6a}
+.slot{min-height:82px;background:rgba(255,255,255,.94);border-radius:16px;margin:8px 0;padding:9px;display:flex;align-items:center;gap:10px;cursor:pointer;
+  border:3px dashed #ffcc80;transition:transform .15s,box-shadow .15s,border-color .15s}
+.slot:hover{transform:translateY(-2px) scale(1.015);box-shadow:0 8px 16px rgba(0,0,0,.14)}
+.slot:active{transform:scale(.98)}
+.slot.filled{border-style:solid}
+.slot.matched{border-color:#43a047;box-shadow:0 0 0 3px rgba(102,187,106,.35),0 8px 16px rgba(67,160,71,.25)}
+.slot.mismatch{border-color:#ffb300}
+.slot.sel{outline:4px solid var(--blue)}
+.slot.empty{color:#78909c;font-weight:800;justify-content:center;text-align:center;animation:emptyPulse 1.8s ease-in-out infinite}
+.slot.empty .plus{font-size:30px;display:block;color:#ff8a3d}
+@keyframes emptyPulse{50%{background:#fff8e1;border-color:#ff9800}}
+.robot{font-size:44px;line-height:1;filter:drop-shadow(0 5px 3px rgba(0,0,0,.28));display:inline-block}
+.slot.filled .robot{animation:work 1s ease-in-out infinite}
+@keyframes work{25%{transform:translateY(-5px) rotate(-5deg)}75%{transform:translateY(1px) rotate(5deg)}}
+.match{color:#2e7d32;font-weight:900}.bad{color:#c62828;font-weight:800}
+.pill{display:inline-block;font-size:12px;font-weight:900;padding:2px 9px;border-radius:99px;background:#eceff1;color:#455a64;margin-top:3px}
+.pill.good{background:#c8e6c9;color:#1b5e20}.pill.warn{background:#ffe082;color:#5d4037}
+.tip{background:#fff8e1;border:2px dashed #ffca28;border-radius:14px;padding:10px 12px;font-weight:700}
+
+.shop,.bag{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}
+.item{border:3px solid #e0e0e0;border-radius:20px;padding:14px 10px;text-align:center;background:linear-gradient(180deg,#fff,#fafafa);
+  box-shadow:0 6px 14px rgba(0,0,0,.08);transition:transform .16s,box-shadow .16s,border-color .16s;cursor:pointer;position:relative}
+.item:hover{transform:translateY(-5px) rotate(-.6deg);box-shadow:0 16px 26px rgba(0,0,0,.15);border-color:#ffcc80}
+.item .robot{font-size:52px;animation:floaty 2.4s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-7px) rotate(3deg)}}
+.item.sel{outline:4px solid var(--blue);background:linear-gradient(180deg,#e3f2fd,#bbdefb);transform:translateY(-4px) scale(1.03);box-shadow:0 16px 28px rgba(66,165,245,.4)}
+.item.sel::after{content:"✓ 선택됨";position:absolute;top:-12px;right:10px;background:var(--blue);color:#fff;font-size:12px;font-weight:900;padding:3px 10px;border-radius:99px;box-shadow:0 4px 10px rgba(66,165,245,.5)}
+.item button{margin-top:9px;width:100%}
+.item .pow{color:#e65100;font-weight:900}
+
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(110px) scale(.9);z-index:60;max-width:min(92vw,560px);text-align:center;
+  background:linear-gradient(90deg,#263238,#37474f);color:#fff;padding:14px 22px;border-radius:99px;font-weight:900;font-size:16px;
+  box-shadow:0 16px 34px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35);border:2px solid rgba(255,213,79,.75);
+  transition:transform .38s cubic-bezier(.2,1.6,.4,1);pointer-events:none}
+#toast.show{transform:translateX(-50%) translateY(0) scale(1)}
+dialog{border:0;border-radius:26px;max-width:min(92vw,560px);padding:26px;line-height:1.7;box-shadow:0 30px 70px rgba(0,0,0,.4);
+  background:linear-gradient(180deg,#fff,#fff8e1)}
+dialog[open]{animation:dialogIn .35s cubic-bezier(.2,1.5,.4,1)}
+@keyframes dialogIn{from{transform:scale(.8) translateY(30px);opacity:0}}
+dialog::backdrop{background:rgba(38,50,56,.55);backdrop-filter:blur(4px)}
+dialog h2{margin-top:0;font-size:25px}
+dialog li{margin:5px 0}
+.pop{animation:pop .4s ease}@keyframes pop{40%{transform:scale(1.14) rotate(-3deg)}}
+.enter{animation:enter .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes enter{from{transform:scale(.4) translateY(26px);opacity:0}}
+.shake{animation:shake .4s ease}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+/* 떠오르는 글자·색종이 */
+#fx{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.floatTxt{position:absolute;font-weight:1000;font-size:24px;color:#e65100;text-shadow:0 2px 0 #fff,0 4px 10px rgba(0,0,0,.25);animation:floatUp 1.15s ease-out forwards;transform:translate(-50%,-50%)}
+@keyframes floatUp{to{transform:translate(-50%,-190%) scale(1.25) rotate(-4deg);opacity:0}}
+.confetti{position:absolute;top:-20px;width:11px;height:16px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) translateX(var(--dx)) rotate(720deg);opacity:.85}}
+footer{position:relative;z-index:1;text-align:center;color:#78909c;font-weight:700;padding:0 14px 30px;font-size:13px}
+
+@media(max-width:600px){
+  .stats{grid-template-columns:repeat(2,1fr)}h1{font-size:19px}h1 .logo{font-size:26px}
+  .badge{display:none}header button{padding:8px 11px;font-size:14px}
+  .stations{grid-template-columns:1fr 1fr}.slot{min-height:96px;flex-direction:column;text-align:center;gap:4px}
+  .robot{font-size:38px}.item .robot{font-size:44px}.belt .toys span{font-size:30px}
+  #orderTitle{font-size:17px}#timer{font-size:16px}
+}
+@media(max-width:380px){.stations{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
 </style></head><body>
-<header><h1>🤖 작은 로봇 공장</h1><div><button class="ghost" id="soundBtn">🔊 소리 켜짐</button> <button class="ghost" id="helpBtn">❓ 도움말</button></div></header>
+<div class="gears" aria-hidden="true"><span>⚙️</span><span>⚙️</span><span>🔩</span><span>⚙️</span></div>
+<header>
+  <h1><span class="logo">🤖</span><span class="name">작은 로봇 공장</span><span class="badge">✨ 새단장 v2</span></h1>
+  <div><button class="ghost" id="soundBtn">🔊 소리 켜짐</button> <button class="ghost" id="helpBtn">❓ 도움말</button></div>
+</header>
 <main>
-<p>지우와 함께 로봇을 알맞은 일터에 놓아 장난감 주문을 완성하세요!</p>
+<p class="intro">🧒 지우와 함께 로봇을 알맞은 일터에 놓아 <b>장난감 주문</b>을 완성하세요!</p>
+
+<div class="beltWrap" aria-hidden="true">
+  <div class="beltTop"><span>🏭 오늘도 공장 가동 중!</span><span class="smoke">💨</span><span>🧸 장난감 출고 라인 ➡️</span></div>
+  <div class="belt"><div class="toys" id="beltToys"></div></div>
+</div>
+
 <section class="stats">
-<div class="stat">🔩 부품<b id="parts">0</b></div><div class="stat">🧸 만든 장난감<b id="toys">0</b></div>
-<div class="stat">⭐ 점수<b id="score">0</b></div><div class="stat">❤️ 기회<b id="hearts">3</b></div>
+<div class="stat"><span class="ic">🔩</span> 부품<b id="parts">0</b></div>
+<div class="stat"><span class="ic">🧸</span> 만든 장난감<b id="toys">0</b></div>
+<div class="stat"><span class="ic">⭐</span> 점수<b id="score">0</b></div>
+<div class="stat"><span class="ic">❤️</span> 기회<b id="hearts">3</b></div>
 </section>
 
-<section class="card"><div class="order"><div><b id="orderTitle"></b><div id="orderText"></div></div><b id="timer"></b></div>
-<div class="bar"><i id="orderBar"></i></div><p id="rate"></p>
-<button class="big" id="collectBtn">🔩 부품 상자 열기 (+5 부품)</button></section>
+<section class="card orderCard"><div class="order"><div><b id="orderTitle"></b><div id="orderText"></div></div><b id="timer"></b></div>
+<div class="bar"><i id="orderBar"></i><span id="orderPct"></span></div><p id="rate"></p>
+<button class="big" id="collectBtn">📦🔩 부품 상자 열기 (+5 부품)</button></section>
 
 <section class="card"><h2>🏭 일터 — 로봇을 골라 빈자리를 누르세요</h2><div class="stations" id="stations"></div>
-<p>💡 로봇의 특기와 일터가 맞으면 생산량 <b>2배</b>! 네 일터가 모두 차면 순서 보너스 <b>+50%</b>. 놓인 로봇을 누르면 보관함으로 돌아갑니다.</p></section>
+<p class="tip">💡 로봇의 특기와 일터가 맞으면 생산량 <b>2배</b>! 네 일터가 모두 차면 순서 보너스 <b>+50%</b>. 놓인 로봇을 누르면 보관함으로 돌아갑니다.</p></section>
 
 <section class="card"><h2>🎒 내 로봇 보관함</h2><div class="bag" id="bag"></div></section>
 
 <section class="card"><h2>🛒 새 로봇 고르기</h2><div class="shop" id="shop"></div>
-<p><button class="ghost" id="refreshBtn">🔄 다른 로봇 보기 (부품 3)</button> <button class="ghost" id="resetBtn">처음부터</button></p></section>
+<p><button class="ghost" id="refreshBtn">🔄 다른 로봇 보기 (부품 3)</button> <button class="ghost" id="resetBtn">↺ 처음부터</button></p></section>
 </main>
-<div id="toast"></div>
+<footer>🤖 작은 로봇 공장 · 로봇 특기를 일터에 딱 맞추면 생산 2배! · 진행 상황은 이 기기에 자동 저장돼요 💾</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="fx" aria-hidden="true"></div>
 
 <dialog id="help"><h2>❓ 노는 법</h2>
 <p><b>목표:</b> 시간 안에 주문만큼 장난감을 만드세요. 주문을 완성하면 부품과 점수를 받고 다음 주문이 어려워집니다. 세 번 놓치면 공장이 문을 닫습니다.</p>
 <ol><li>부품 상자를 눌러 부품을 모으세요.</li><li>부품으로 로봇을 사세요.</li><li>보관함에서 로봇을 고르고 일터 빈자리를 누르세요.</li><li>특기와 일터가 맞는 로봇이 2배로 일합니다.</li><li>조립→도색→검사→포장 네 일터가 모두 차면 +50% 보너스!</li></ol>
 <p>주문을 완성할수록 새 로봇과 일터 자리가 열립니다.</p>
-<button class="big" onclick="help.close()">알겠어요, 시작!</button></dialog>
+<button class="big" onclick="help.close()">알겠어요, 시작! 🚀</button></dialog>
 
-<dialog id="end"><h2 id="endTitle"></h2><p id="endText"></p><button class="big" id="againBtn">다시 하기</button></dialog>
+<dialog id="end"><h2 id="endTitle"></h2><p id="endText"></p><button class="big" id="againBtn">다시 하기 🔁</button></dialog>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -61,59 +239,219 @@ const TYPES=[
  {n:'뚝딱이',e:'⚙️',job:'build',pow:2,cost:24,lv:2},{n:'무지개',e:'🌈',job:'paint',pow:2,cost:24,lv:2},
  {n:'반짝이',e:'✨',job:'check',pow:2,cost:24,lv:3},{n:'번개',e:'⚡',job:'pack',pow:3,cost:40,lv:3},
  {n:'대장로봇',e:'👑',job:'build',pow:4,cost:65,lv:4},{n:'예술가',e:'🖌️',job:'paint',pow:4,cost:65,lv:4}];
-let S,selected=null,sound=true,audio=null,bgTimer=null;
+let S,selected=null,sound=true;
+let prevStats={},justPlaced=null,justBought=null;
+
+/* ---------- 벨트 위 장난감 (두 벌 이어 붙여 무한 스크롤) ---------- */
+(()=>{const toys=['🧸','🚗','🎈','🪀','🚀','🎠','🧩','🪁','🎁','🤖'];
+  $('beltToys').innerHTML=[...toys,...toys].map(t=>`<span>${t}</span>`).join('')})();
+
+/* ---------- 게임 상태 (규칙·저장 키 기존과 동일) ---------- */
 function fresh(){return{parts:30,toys:0,score:0,hearts:3,level:1,order:0,goal:12,time:75,bag:[{...TYPES[0],uid:1}],slots:{build:[null],paint:[null],check:[null],pack:[null]},shop:[],uid:2}}
 function save(){localStorage.setItem('robot-factory',JSON.stringify(S))}
 function load(){try{S=JSON.parse(localStorage.getItem('robot-factory'))||fresh()}catch{S=fresh()} if(!S.shop?.length)rollShop(true)}
 function rollShop(free){const pool=TYPES.filter(t=>(t.lv||1)<=S.level);S.shop=Array.from({length:3},()=>pool[Math.floor(Math.random()*pool.length)]);if(!free)S.parts-=3}
 function placed(){return Object.values(S.slots).flat().filter(Boolean)}
+function lineFull(){return ST.every(st=>S.slots[st.id].some(Boolean))}
 function rate(){let r=0;for(const st of ST)for(const bot of S.slots[st.id])if(bot)r+=bot.pow*(bot.job===st.id?2:.5);
- const full=ST.every(st=>S.slots[st.id].some(Boolean));return full?r*1.5:r}
-function toast(m){$('toast').textContent=m;$('toast').className='show';setTimeout(()=>$('toast').className='',2200)}
-function beep(f=660,d=.12,type='sine'){if(!sound)return;audio??=new(window.AudioContext||window.webkitAudioContext)();
- const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.12,audio.currentTime);
- g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+d)}
-function speak(m){if(sound&&'speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(m);u.lang='ko-KR';u.rate=1.05;speechSynthesis.speak(u)}}
-function bg(){clearInterval(bgTimer);if(!sound)return;let notes=[523,587,659,784],i=0;bgTimer=setInterval(()=>beep(notes[i++%4],.25,'triangle'),900)}
-function render(){
- $('parts').textContent=Math.floor(S.parts);$('toys').textContent=Math.floor(S.toys);$('score').textContent=S.score;$('hearts').textContent='❤️'.repeat(S.hearts)||'0';
- $('orderTitle').textContent=`📋 주문 ${S.level} — 장난감 ${S.goal}개`;
- $('orderText').textContent=`이번 주문에서 만든 장난감 ${Math.floor(S.order)} / ${S.goal}개`;
- $('timer').textContent=`⏰ ${S.time}초`;$('orderBar').style.width=Math.min(100,S.order/S.goal*100)+'%';
- $('rate').innerHTML=`지금 생산 속도: <b>초당 장난감 ${rate().toFixed(1)}개</b>`;
- $('stations').innerHTML=ST.map(st=>`<div class="station"><h3>${st.n}</h3>${S.slots[st.id].map((b,i)=>
-  b?`<div class="slot" data-st="${st.id}" data-i="${i}"><span class="robot">${b.e}</span><span><b>${b.n}</b><br><span class="${b.job===st.id?'match':'bad'}">${b.job===st.id?'특기 딱 맞아요! ×2':'특기가 달라요 ×0.5'}</span><br>힘 ${b.pow}</span></div>`
-   :`<div class="slot empty" data-st="${st.id}" data-i="${i}">＋ 빈자리<br><small>로봇을 골라 눌러요</small></div>`).join('')}</div>`).join('');
- $('bag').innerHTML=S.bag.length?S.bag.map(b=>`<div class="item ${selected===b.uid?'sel':''}" data-bag="${b.uid}"><div class="robot">${b.e}</div><b>${b.n}</b><br>특기: ${ST.find(s=>s.id===b.job).n}<br>힘 ${b.pow}</div>`).join(''):'<p>보관함이 비었어요. 아래에서 로봇을 사세요.</p>';
- $('shop').innerHTML=S.shop.map((t,i)=>`<div class="item"><div class="robot">${t.e}</div><b>${t.n}</b><br>특기: ${ST.find(s=>s.id===t.job).n}<br>힘 ${t.pow}<br><button data-buy="${i}" ${S.parts<t.cost?'disabled':''}>🔩 ${t.cost} 부품으로 사기</button></div>`).join('');
- document.querySelectorAll('[data-bag]').forEach(el=>el.onclick=()=>{selected=selected==el.dataset.bag?null:+el.dataset.bag;beep(880);render()});
- document.querySelectorAll('.slot').forEach(el=>el.onclick=()=>slotClick(el.dataset.st,+el.dataset.i,el));
- document.querySelectorAll('[data-buy]').forEach(el=>el.onclick=()=>buy(+el.dataset.buy));
- save();
+ return lineFull()?r*1.5:r}
+
+/* ---------- 화면 효과 ---------- */
+let toastTimer=null;
+function toast(m){const t=$('toast');t.textContent=m;t.className='show';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.className='',2400)}
+function floatText(txt,x,y,color){const el=document.createElement('div');el.className='floatTxt';el.textContent=txt;
+  el.style.left=x+'px';el.style.top=y+'px';if(color)el.style.color=color;$('fx').appendChild(el);setTimeout(()=>el.remove(),1200)}
+function floatAt(el,txt,color){if(!el)return;const r=el.getBoundingClientRect();floatText(txt,r.left+r.width/2,r.top+6,color)}
+function confetti(n=70){const colors=['#ff8a3d','#ec407a','#42a5f5','#66bb6a','#fdd835','#7e57c2'];
+  for(let i=0;i<n;i++){const p=document.createElement('div');p.className='confetti';
+    p.style.left=Math.random()*100+'vw';p.style.background=colors[i%colors.length];
+    p.style.setProperty('--dx',(Math.random()*220-110)+'px');
+    p.style.animationDuration=(1.5+Math.random()*1.6)+'s';p.style.animationDelay=(Math.random()*.35)+'s';
+    if(Math.random()<.4)p.style.borderRadius='50%';
+    $('fx').appendChild(p);setTimeout(()=>p.remove(),3600)}}
+function sparkleAt(el,emojis=['✨','⭐','💫']){if(!el)return;const r=el.getBoundingClientRect();
+  for(let i=0;i<6;i++)setTimeout(()=>floatText(emojis[i%emojis.length],
+    r.left+Math.random()*r.width,r.top+Math.random()*r.height*.6),i*70)}
+
+/* ---------- 음향 엔진 (Web Audio) ---------- */
+let audio=null,master=null,bgGain=null,sfxGain=null,bgTimer=null,bgStep=0,nextNoteTime=0;
+function initAudio(){ /* 첫 사용자 입력 뒤에만 호출 (자동재생 정책) */
+  if(audio){if(audio.state==='suspended')audio.resume();return true}
+  try{
+    audio=new(window.AudioContext||window.webkitAudioContext)();
+    const comp=audio.createDynamicsCompressor();
+    comp.threshold.value=-20;comp.ratio.value=6;comp.connect(audio.destination);
+    master=audio.createGain();master.gain.value=.9;master.connect(comp);
+    bgGain=audio.createGain();bgGain.gain.value=.16;bgGain.connect(master);   /* 배경음은 낮게 */
+    sfxGain=audio.createGain();sfxGain.gain.value=.9;sfxGain.connect(master);
+    return true;
+  }catch(e){return false}
 }
-function slotClick(st,i,el){const cur=S.slots[st][i];
- if(cur){S.bag.push(cur);S.slots[st][i]=null;toast(`${cur.n} 보관함으로 돌아왔어요`);beep(440)}
- else{const idx=S.bag.findIndex(b=>b.uid===selected);if(idx<0){toast('먼저 보관함에서 로봇을 고르세요');return}
-  const bot=S.bag.splice(idx,1)[0];S.slots[st][i]=bot;selected=null;el.classList.add('pop');
-  toast(bot.job===st?`🎉 ${bot.n}, 특기 딱 맞아요! 생산 2배`:`${bot.n} 배치 완료`);beep(bot.job===st?1046:660,.2)}
+const mf=m=>440*Math.pow(2,(m-69)/12); /* MIDI -> Hz */
+function tone(freq,delay=0,dur=.18,type='sine',vol=.15,dest,slideTo){
+  if(!sound||!audio)return;const t=audio.currentTime+delay;
+  const o=audio.createOscillator(),g=audio.createGain();
+  o.type=type;o.frequency.setValueAtTime(freq,t);
+  if(slideTo)o.frequency.exponentialRampToValueAtTime(Math.max(30,slideTo),t+dur);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);
+  g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+  o.connect(g).connect(dest||sfxGain);o.start(t);o.stop(t+dur+.05)}
+function noiseBurst(delay=0,dur=.12,vol=.12,freq=2400,q=1,type='bandpass'){
+  if(!sound||!audio)return;const t=audio.currentTime+delay;
+  const len=Math.max(1,audio.sampleRate*dur),buf=audio.createBuffer(1,len,audio.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+  const src=audio.createBufferSource();src.buffer=buf;
+  const f=audio.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=q;
+  const g=audio.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+  src.connect(f).connect(g).connect(sfxGain);src.start(t)}
+function beep(f=660,d=.12,type='sine'){if(initAudio())tone(f,0,d,type,.13)}
+/* 상황별 효과음: 톤 + 노이즈 레이어링 */
+const sfx={
+  select(){tone(mf(88),0,.09,'triangle',.12);tone(mf(93),.05,.1,'triangle',.08)},
+  collect(){[76,81,88].forEach((m,i)=>tone(mf(m),i*.055,.14,'triangle',.16));
+    noiseBurst(0,.07,.10,5200,2);noiseBurst(.09,.09,.08,6800,2)},               /* 부품 짤랑 */
+  buy(){tone(mf(79),0,.12,'square',.07);tone(mf(84),.09,.16,'square',.07);
+    [72,76,79,84].forEach((m,i)=>tone(mf(m),.16+i*.05,.22,'triangle',.13));
+    noiseBurst(.02,.16,.06,900,1,'lowpass')},                                    /* 계산대 띵 + 화음 */
+  place(){tone(180,0,.16,'sine',.28,sfxGain,70);noiseBurst(0,.09,.14,500,1,'lowpass')}, /* 쿵 배치 */
+  placeMatch(){sfx.place();[72,76,79,84,88].forEach((m,i)=>tone(mf(m),.07+i*.06,.24,'triangle',.14));
+    noiseBurst(.18,.18,.05,7200,3)},                                             /* 특기 일치 반짝 */
+  remove(){tone(mf(79),0,.16,'triangle',.12,sfxGain,mf(67))},
+  error(){tone(196,0,.22,'sawtooth',.10,sfxGain,147);tone(185,.05,.22,'sawtooth',.07,sfxGain,139)},
+  refresh(){noiseBurst(0,.32,.10,700,.8);noiseBurst(.08,.28,.08,1800,.8);tone(mf(81),.16,.14,'triangle',.10)},
+  fanfare(){const mel=[72,72,72,76,79,84,79,84];                               /* 주문 완성 팡파레 */
+    mel.forEach((m,i)=>{tone(mf(m),i*.13,.30,'square',.075);tone(mf(m-12),i*.13,.30,'triangle',.12)});
+    [60,64,67,72].forEach(m=>tone(mf(m),1.05,.85,'triangle',.13));
+    [84,88,91,96].forEach((m,i)=>tone(mf(m),1.05+i*.07,.5,'sine',.09));
+    noiseBurst(0,.25,.07,6000,2);noiseBurst(1.05,.4,.06,7000,2)},
+  fail(){[64,62,60,55].forEach((m,i)=>tone(mf(m),i*.22,.34,'triangle',.15));
+    tone(110,.7,.6,'sine',.16,sfxGain,55)},
+  unlock(){[69,74,81,86,93].forEach((m,i)=>tone(mf(m),i*.07,.26,'sine',.13));noiseBurst(.2,.25,.05,8000,3)},
+  warn(){tone(mf(93),0,.09,'square',.05)},
+  gameOver(){[67,64,60,55,48].forEach((m,i)=>tone(mf(m),i*.3,.5,'triangle',.16))}
+};
+/* 배경음: C–G–Am–F 코드 진행 아르페지오 + 베이스 + 패드 + 멜로디 (낮은 볼륨 루프) */
+const CHORDS=[[48,60,64,67],[43,59,62,67],[45,57,60,64],[41,57,60,65]]; /* C G Am F (베이스, 코드음들) */
+const MEL=[76,0,79,0,81,79,76,0,74,0,76,0,79,0,0,0,76,0,79,0,84,81,79,76,74,76,74,0,72,0,0,0];
+function bgNote(midi,when,dur,type,vol){if(!midi)return;
+  const o=audio.createOscillator(),g=audio.createGain();
+  o.type=type;o.frequency.value=mf(midi);
+  g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(vol,when+.03);
+  g.gain.exponentialRampToValueAtTime(.0008,when+dur);
+  o.connect(g).connect(bgGain);o.start(when);o.stop(when+dur+.05)}
+function scheduleBg(){
+  if(!audio||!sound)return;
+  const stepDur=60/112/2; /* 112 BPM, 8분음표 */
+  while(nextNoteTime<audio.currentTime+.35){
+    const bar=Math.floor(bgStep/8)%4,stepInBar=bgStep%8,ch=CHORDS[bar];
+    if(stepInBar===0){bgNote(ch[0],nextNoteTime,stepDur*7,'triangle',.20);          /* 베이스 */
+      ch.slice(1).forEach(m=>bgNote(m,nextNoteTime,stepDur*8,'sine',.045))}        /* 패드 */
+    if(stepInBar===4)bgNote(ch[0]+7,nextNoteTime,stepDur*3,'triangle',.12);
+    const arp=[ch[1]+12,ch[2]+12,ch[3]+12,ch[2]+12][stepInBar%4];
+    bgNote(arp,nextNoteTime,stepDur*1.7,'triangle',.075);                            /* 아르페지오 */
+    const mel=MEL[bgStep%32];if(mel)bgNote(mel+12,nextNoteTime,stepDur*1.9,'sine',.05); /* 멜로디 */
+    if(stepInBar%2===1){ /* 가벼운 공장 리듬: 짧은 노이즈 틱 */
+      const len=audio.sampleRate*.03,buf=audio.createBuffer(1,len,audio.sampleRate),d=buf.getChannelData(0);
+      for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+      const src=audio.createBufferSource();src.buffer=buf;
+      const f=audio.createBiquadFilter();f.type='highpass';f.frequency.value=6000;
+      const g=audio.createGain();g.gain.value=.018;
+      src.connect(f).connect(g).connect(bgGain);src.start(nextNoteTime)}
+    nextNoteTime+=stepDur;bgStep++;
+  }
+}
+function bg(){ /* 배경음 시작/재시작 (오디오가 준비되고 소리가 켜져 있을 때만) */
+  clearInterval(bgTimer);bgTimer=null;
+  if(!sound||!audio)return;
+  bgStep=0;nextNoteTime=audio.currentTime+.06;
+  scheduleBg();bgTimer=setInterval(scheduleBg,120);
+}
+function speak(m){if(sound&&'speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(m);u.lang='ko-KR';u.rate=1.05;speechSynthesis.speak(u)}}
+/* 자동재생 정책: 첫 사용자 입력 뒤 오디오 시작 */
+function firstGesture(){if(initAudio()&&sound&&!bgTimer)bg()}
+document.addEventListener('pointerdown',firstGesture);
+document.addEventListener('keydown',firstGesture);
+
+/* ---------- 그리기 ---------- */
+function setStat(id,val){const el=$(id);const changed=prevStats[id]!==undefined&&prevStats[id]!==val;
+  el.textContent=val;if(changed){el.classList.remove('tick');void el.offsetWidth;el.classList.add('tick')}
+  prevStats[id]=val}
+function renderStats(){
+  setStat('parts',Math.floor(S.parts));setStat('toys',Math.floor(S.toys));
+  setStat('score',S.score);setStat('hearts','❤️'.repeat(S.hearts)||'0');
+  $('orderTitle').textContent=`📋 주문 ${S.level} — 장난감 ${S.goal}개`;
+  $('orderText').textContent=`이번 주문에서 만든 장난감 ${Math.floor(S.order)} / ${S.goal}개`;
+  const timer=$('timer');timer.textContent=`⏰ ${S.time}초`;
+  timer.classList.toggle('danger',S.time<=10);
+  const pct=Math.min(100,S.order/S.goal*100);
+  $('orderBar').style.width=pct+'%';$('orderPct').textContent=Math.floor(pct)+'% 완성';
+  $('rate').innerHTML=`🏭 지금 생산 속도: <b>초당 장난감 ${rate().toFixed(1)}개</b>`+
+    (lineFull()&&rate()>0?' <span class="bonus">🎉 네 일터 완성! 순서 보너스 +50% 적용 중</span>':'');
+}
+function render(){
+  renderStats();
+  $('stations').innerHTML=ST.map(st=>`<div class="station st-${st.id}"><h3>${st.n}</h3>${S.slots[st.id].map((b,i)=>
+   b?`<div class="slot filled ${b.job===st.id?'matched':'mismatch'} ${justPlaced===b.uid?'enter':''}" data-st="${st.id}" data-i="${i}" title="누르면 보관함으로 돌아가요"><span class="robot">${b.e}</span><span><b>${b.n}</b><br><span class="${b.job===st.id?'match':'bad'}">${b.job===st.id?'특기 딱 맞아요! ×2':'특기가 달라요 ×0.5'}</span><br><span class="pill ${b.job===st.id?'good':'warn'}">💪 힘 ${b.pow}</span></span></div>`
+    :`<div class="slot empty" data-st="${st.id}" data-i="${i}"><span><span class="plus">＋</span>빈자리<br><small>로봇을 골라 눌러요</small></span></div>`).join('')}</div>`).join('');
+  $('bag').innerHTML=S.bag.length?S.bag.map(b=>`<div class="item ${selected===b.uid?'sel':''} ${justBought===b.uid?'enter':''}" data-bag="${b.uid}"><div class="robot">${b.e}</div><b>${b.n}</b><br><span class="pill">특기: ${ST.find(s=>s.id===b.job).n}</span><br><span class="pow">💪 힘 ${b.pow}</span></div>`).join(''):'<p>보관함이 비었어요. 아래에서 로봇을 사세요. 🛒</p>';
+  $('shop').innerHTML=S.shop.map((t,i)=>`<div class="item"><div class="robot">${t.e}</div><b>${t.n}</b><br><span class="pill">특기: ${ST.find(s=>s.id===t.job).n}</span><br><span class="pow">💪 힘 ${t.pow}</span><br><button data-buy="${i}" ${S.parts<t.cost?'disabled':''}>🔩 ${t.cost} 부품으로 사기</button></div>`).join('');
+  document.querySelectorAll('[data-bag]').forEach(el=>el.onclick=()=>{initAudio();selected=selected==el.dataset.bag?null:+el.dataset.bag;sfx.select();render()});
+  document.querySelectorAll('.slot').forEach(el=>el.onclick=()=>slotClick(el.dataset.st,+el.dataset.i,el));
+  document.querySelectorAll('[data-buy]').forEach(el=>el.onclick=()=>buy(+el.dataset.buy,el));
+  justPlaced=null;justBought=null;
+  save();
+}
+
+/* ---------- 행동 (규칙 기존과 동일) ---------- */
+function slotClick(st,i,el){initAudio();const cur=S.slots[st][i];
+ if(cur){S.bag.push(cur);S.slots[st][i]=null;toast(`🎒 ${cur.n} 보관함으로 돌아왔어요`);sfx.remove()}
+ else{const idx=S.bag.findIndex(b=>b.uid===selected);
+  if(idx<0){toast('👆 먼저 보관함에서 로봇을 고르세요');sfx.error();
+    el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');return}
+  const bot=S.bag.splice(idx,1)[0];S.slots[st][i]=bot;selected=null;justPlaced=bot.uid;
+  if(bot.job===st){toast(`🎉 ${bot.n}, 특기 딱 맞아요! 생산 2배`);sfx.placeMatch();sparkleAt(el)}
+  else{toast(`🤖 ${bot.n} 배치 완료 (특기가 달라 생산 0.5배)`);sfx.place()}
+  floatAt(el,bot.job===st?'×2 🎉':'배치!','#2e7d32')}
  render()}
-function buy(i){const t=S.shop[i];if(S.parts<t.cost)return;S.parts-=t.cost;S.bag.push({...t,uid:S.uid++});
- toast(`🎉 ${t.n}을(를) 모았어요! 보관함에서 골라 배치하세요`);beep(784,.2);speak(`${t.n}을 모았어요`);rollShop(true);render()}
+function buy(i,el){initAudio();const t=S.shop[i];if(S.parts<t.cost){sfx.error();return}
+ S.parts-=t.cost;const bot={...t,uid:S.uid++};S.bag.push(bot);justBought=bot.uid;
+ toast(`🎉 ${t.n}을(를) 모았어요! 보관함에서 골라 배치하세요`);sfx.buy();speak(`${t.n}을 모았어요`);
+ sparkleAt(el,['🔩','✨','🎉']);floatAt(el,`-${t.cost} 🔩`,'#c62828');rollShop(true);render()}
 function nextOrder(win){if(win){const reward=18+S.level*7;S.parts+=reward;S.score+=100+S.time*2;
-  toast(`🎉 주문 완성! 부품 +${reward}`);beep(1046,.35);speak('주문 완성! 잘했어요');
-  S.level++;if(S.level===3){ST.forEach(st=>S.slots[st.id].push(null));toast('🔓 모든 일터에 자리가 하나씩 늘었어요!')}
-  if(S.level===2||S.level===4)toast('🔓 새 로봇이 열렸어요!');rollShop(true)}
- else{S.hearts--;toast('😢 주문을 놓쳤어요');beep(220,.4,'sawtooth');speak('주문을 놓쳤어요');
-  if(S.hearts<=0){$('endTitle').textContent='🏭 공장이 문을 닫았어요';$('endText').textContent=`점수 ${S.score}점 · 장난감 ${Math.floor(S.toys)}개를 만들었어요. 로봇 특기를 일터에 맞추면 훨씬 빨라져요!`;$('end').showModal();return}}
+  toast(`🎉 주문 완성! 부품 +${reward}`);sfx.fanfare();confetti(90);speak('주문 완성! 잘했어요');
+  S.level++;let unlocked=false;
+  if(S.level===3){ST.forEach(st=>S.slots[st.id].push(null));unlocked=true;
+    setTimeout(()=>{toast('🔓 모든 일터에 자리가 하나씩 늘었어요!');sfx.unlock()},1600)}
+  if(S.level===2||S.level===4){unlocked=true;
+    setTimeout(()=>{toast('🔓 새 로봇이 열렸어요! 상점을 확인하세요');sfx.unlock()},1600)}
+  rollShop(true)}
+ else{S.hearts--;toast('😢 주문을 놓쳤어요');sfx.fail();speak('주문을 놓쳤어요');
+  if(S.hearts<=0){sfx.gameOver();$('endTitle').textContent='🏭 공장이 문을 닫았어요';
+   $('endText').textContent=`점수 ${S.score}점 · 장난감 ${Math.floor(S.toys)}개를 만들었어요. 로봇 특기를 일터에 맞추면 훨씬 빨라져요!`;
+   renderStats();save();$('end').showModal();return}}
  S.order=0;S.goal=12+S.level*10;S.time=Math.max(45,80-S.level*4);render()}
+
+/* 1초 틱: 숫자·진행 바만 갱신해 로봇 애니메이션이 끊기지 않게 */
 setInterval(()=>{if($('end').open)return;const r=rate();S.toys+=r;S.order+=r;S.time--;
- if(S.order>=S.goal)nextOrder(true);else if(S.time<=0)nextOrder(false);else render()},1000);
-$('collectBtn').onclick=e=>{S.parts+=5;e.target.classList.remove('pop');void e.target.offsetWidth;e.target.classList.add('pop');beep(990,.08);render()};
-$('refreshBtn').onclick=()=>{if(S.parts<3){toast('부품이 부족해요');return}rollShop(false);beep(660);render()};
-$('resetBtn').onclick=()=>{if(confirm('처음부터 다시 할까요?')){S=fresh();rollShop(true);selected=null;render();toast('새 공장을 시작해요')}};
-$('againBtn').onclick=()=>{$('end').close();S=fresh();rollShop(true);render()};
+ if(S.order>=S.goal)nextOrder(true);
+ else if(S.time<=0)nextOrder(false);
+ else{if(S.time<=5&&sound&&audio)sfx.warn();
+   if(r>0&&Math.random()<.7)floatAt($('orderBar'),['🧸','🚗','🎈','🪀'][Math.floor(Math.random()*4)]);
+   renderStats();save()}},1000);
+
+$('collectBtn').onclick=e=>{initAudio();S.parts+=5;
+  const b=$('collectBtn');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+  floatText('+5 🔩',e.clientX||innerWidth/2,e.clientY||innerHeight/2);
+  sparkleAt(b,['🔩','⚙️','✨']);sfx.collect();render()};
+$('refreshBtn').onclick=()=>{initAudio();if(S.parts<3){toast('🔩 부품이 부족해요');sfx.error();return}
+  rollShop(false);sfx.refresh();toast('🔄 다른 로봇들이 왔어요!');render()};
+$('resetBtn').onclick=()=>{if(confirm('처음부터 다시 할까요?')){S=fresh();rollShop(true);selected=null;prevStats={};render();toast('🏭 새 공장을 시작해요')}};
+$('againBtn').onclick=()=>{$('end').close();S=fresh();rollShop(true);prevStats={};render();toast('🏭 새 공장을 시작해요')};
 $('helpBtn').onclick=()=>$('help').showModal();
-$('soundBtn').onclick=()=>{sound=!sound;$('soundBtn').textContent=sound?'🔊 소리 켜짐':'🔇 소리 꺼짐';if(!sound){speechSynthesis?.cancel();clearInterval(bgTimer)}else{beep(880);bg()}};
-load();render();bg();
+$('soundBtn').onclick=()=>{sound=!sound;$('soundBtn').textContent=sound?'🔊 소리 켜짐':'🔇 소리 꺼짐';
+  if(!sound){if('speechSynthesis'in window)speechSynthesis.cancel();clearInterval(bgTimer);bgTimer=null}
+  else{initAudio();sfx.select();bg();toast('🎵 소리가 켜졌어요')}};
+
+load();render();
 if(!localStorage.getItem('robot-factory-seen')){$('help').showModal();localStorage.setItem('robot-factory-seen','1')}
 </script></body></html>
